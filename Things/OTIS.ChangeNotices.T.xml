@@ -1,0 +1,1490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Things>
+        <Thing
+         description=""
+         documentationContent=""
+         effectiveThingPackage="ConfiguredThing"
+         enabled="true"
+         homeMashup=""
+         identifier=""
+         inheritedValueStream=""
+         name="OTIS.ChangeNotices.T"
+         projectName="PLM.SupplierPortal"
+         published="false"
+         tags=""
+         thingTemplate="GenericThing"
+         valueStream="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+            <ThingShape>
+                <PropertyDefinitions>
+                    <PropertyDefinition
+                     aspect.dataChangeType="VALUE"
+                     aspect.isIndexed="false"
+                     aspect.isPersistent="true"
+                     baseType="INFOTABLE"
+                     category=""
+                     description=""
+                     isLocalOnly="false"
+                     name="dummyInfo"
+                     ordinal="2"></PropertyDefinition>
+                    <PropertyDefinition
+                     aspect.dataChangeType="VALUE"
+                     aspect.isIndexed="false"
+                     aspect.isPersistent="true"
+                     baseType="JSON"
+                     category=""
+                     description=""
+                     isLocalOnly="false"
+                     name="dummyJson"
+                     ordinal="3"></PropertyDefinition>
+                    <PropertyDefinition
+                     aspect.dataChangeType="VALUE"
+                     aspect.isIndexed="false"
+                     aspect.isPersistent="true"
+                     baseType="JSON"
+                     category=""
+                     description=""
+                     isLocalOnly="false"
+                     name="zipJson"
+                     ordinal="4"></PropertyDefinition>
+                </PropertyDefinitions>
+                <ServiceDefinitions>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="generateZipLink">
+                        <ResultType
+                         baseType="STRING"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="OR:wt.change2.WTChangeOrder2:59808333857"
+                             baseType="STRING"
+                             description=""
+                             name="ChangeNoticeID"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="CN"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="INFOTABLE"
+                             description=""
+                             name="selectedRows"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getChangeNoticeDetails">
+                        <ResultType
+                         aspect.dataShape="OTIS.ChangeNotices.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="CNFilter"
+                             ordinal="1"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getChildData">
+                        <ResultType
+                         aspect.dataShape="OTIS.ResultingObjects.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="id"
+                             ordinal="2"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="partOID"
+                             ordinal="1"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getDistinctTypes">
+                        <ResultType
+                         aspect.dataShape="OTIS.NameValue.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             aspect.dataShape="OTIS.ResultingObjects.DS"
+                             baseType="INFOTABLE"
+                             description=""
+                             name="Data"
+                             ordinal="1"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getItemsData">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="{&quot;notificationMessagesArray&quot;:{}}"
+                             baseType="JSON"
+                             description=""
+                             name="additionalData"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="{&quot;showImplementationActions&quot;:{&quot;selected&quot;:[{&quot;key&quot;:&quot;downloadZip&quot;,&quot;ordinal&quot;:1}]},&quot;implementationConfiguration&quot;:{&quot;value&quot;:{&quot;drawingOptions&quot;:{&quot;selectedKey&quot;:&quot;allFiles&quot;},&quot;drawingFormats&quot;:{&quot;selectedKey&quot;:&quot;specifiedFormatsOnly&quot;,&quot;additionalData&quot;:{&quot;specifiedFormatsDefinition&quot;:{&quot;specifiedFormats&quot;:{&quot;value&quot;:&quot;PDF DXF PLT CGM&quot;}}}}}},&quot;defaultSortFields&quot;:{&quot;selectedValues&quot;:{&quot;data&quot;:[{&quot;itemListsData&quot;:[{&quot;items&quot;:[{&quot;id&quot;:&quot;Name&quot;,&quot;additionalData&quot;:{&quot;itemListDefaultSortFieldDefinition&quot;:{&quot;defaultSortDirection&quot;:{&quot;selectedKey&quot;:&quot;asc&quot;}}}}],&quot;objectType&quot;:&quot;PTC.CADDocumentMgmt.CADDocument.Custom.Implementation&quot;}],&quot;adapter&quot;:{&quot;instanceName&quot;:&quot;windchill&quot;,&quot;thingName&quot;:&quot;PTC.WCAdapter&quot;}}]}},&quot;label&quot;:{&quot;value&quot;:&quot;&quot;},&quot;showExportAction&quot;:{&quot;value&quot;:false},&quot;waitForInput&quot;:{&quot;value&quot;:true},&quot;selectionType&quot;:{&quot;selectedKey&quot;:&quot;none&quot;},&quot;baseConfigurationVersion&quot;:{&quot;value&quot;:&quot;nav.3&quot;},&quot;implementationConfigurationVersion&quot;:{&quot;value&quot;:&quot;nav.2&quot;},&quot;attributes&quot;:{&quot;selectedValues&quot;:{&quot;data&quot;:[{&quot;itemListsData&quot;:[{&quot;items&quot;:[{&quot;id&quot;:&quot;Version&quot;,&quot;ordinal&quot;:2},{&quot;id&quot;:&quot;LastModified&quot;,&quot;ordinal&quot;:3}],&quot;objectType&quot;:&quot;PTC.CADDocumentMgmt.CADDocument&quot;},{&quot;items&quot;:[{&quot;id&quot;:&quot;Name&quot;,&quot;ordinal&quot;:0},{&quot;id&quot;:&quot;Formats&quot;,&quot;ordinal&quot;:1}],&quot;objectType&quot;:&quot;PTC.CADDocumentMgmt.CADDocument.Custom.Implementation&quot;}],&quot;adapter&quot;:{&quot;instanceName&quot;:&quot;windchill&quot;,&quot;thingName&quot;:&quot;PTC.WCAdapter&quot;}}]}},&quot;defaultExpansionLevel&quot;:{&quot;selectedKey&quot;:[&quot;3&quot;]},&quot;enableSearch&quot;:{&quot;additionalData&quot;:{&quot;itemListSearchDefinition&quot;:{&quot;searchHintText&quot;:{&quot;value&quot;:&quot;[[PTC.Nav.Drawings.FindDrawing]]&quot;}}},&quot;value&quot;:true},&quot;maxNumberOfRowsInGrid&quot;:{&quot;value&quot;:500}}"
+                             baseType="JSON"
+                             description=""
+                             name="configuration"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="{&quot;timeStamp&quot;:&quot;2025-12-14 03:32:21.435&quot;,&quot;data&quot;:[{&quot;itemListsData&quot;:[{&quot;items&quot;:[{&quot;id&quot;:{&quot;value&quot;:&quot;OR:wt.part.WTPart:60877693152&quot;}}],&quot;objectType&quot;:&quot;PTC.ProdMgmt.Part&quot;}],&quot;adapter&quot;:{&quot;instanceName&quot;:&quot;windchill&quot;,&quot;thingName&quot;:&quot;PTC.WCAdapter&quot;}}],&quot;version&quot;:&quot;1.0.0&quot;,&quot;statusMessage&quot;:&quot;OK&quot;,&quot;status&quot;:&quot;200&quot;}"
+                             baseType="JSON"
+                             description=""
+                             name="input"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getPartStructure">
+                        <ResultType
+                         aspect.dataShape="PLM.PartStructure.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="ID"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="partNo"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getRepresentation">
+                        <ResultType
+                         baseType="STRING"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="CN"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="ID"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="INFOTABLE"
+                             description=""
+                             name="selectedRows"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getResultingObjects">
+                        <ResultType
+                         aspect.dataShape="OTIS.ResultingObjects.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="ChangeNoticeID"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.dataShape="OTIS.ResultingObjects.DS"
+                             aspect.defaultValue="{&quot;rows&quot;:[],&quot;dataShape&quot;:{&quot;fieldDefinitions&quot;:{&quot;VersionID&quot;:{&quot;name&quot;:&quot;VersionID&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:1},&quot;CreatedBy&quot;:{&quot;name&quot;:&quot;CreatedBy&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:2},&quot;hasChildren&quot;:{&quot;name&quot;:&quot;hasChildren&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;BOOLEAN&quot;,&quot;ordinal&quot;:13},&quot;ModifiedBy&quot;:{&quot;name&quot;:&quot;ModifiedBy&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:3},&quot;parentId&quot;:{&quot;name&quot;:&quot;parentId&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:14},&quot;Name&quot;:{&quot;name&quot;:&quot;Name&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:4},&quot;LastModified&quot;:{&quot;name&quot;:&quot;LastModified&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:5},&quot;ObjectType&quot;:{&quot;name&quot;:&quot;ObjectType&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:6},&quot;Number&quot;:{&quot;name&quot;:&quot;Number&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:7},&quot;Revision&quot;:{&quot;name&quot;:&quot;Revision&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:8},&quot;Version&quot;:{&quot;name&quot;:&quot;Version&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:9},&quot;State&quot;:{&quot;name&quot;:&quot;State&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:10},&quot;ID&quot;:{&quot;name&quot;:&quot;ID&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:12},&quot;id&quot;:{&quot;name&quot;:&quot;id&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:15},&quot;CreatedOn&quot;:{&quot;name&quot;:&quot;CreatedOn&quot;,&quot;aspects&quot;:{&quot;isPrimaryKey&quot;:false},&quot;description&quot;:&quot;&quot;,&quot;baseType&quot;:&quot;STRING&quot;,&quot;ordinal&quot;:11}}}}"
+                             baseType="INFOTABLE"
+                             description=""
+                             name="data"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="NA"
+                             baseType="STRING"
+                             description=""
+                             name="query"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="test">
+                        <ResultType
+                         baseType="STRING"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="OR:wt.change2.WTChangeOrder2:59808333857"
+                             baseType="STRING"
+                             description=""
+                             name="ChangeNoticeID"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="OR:wt.part.WTPart:179902994"
+                             baseType="STRING"
+                             description=""
+                             name="oid"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                </ServiceDefinitions>
+                <EventDefinitions></EventDefinitions>
+                <ServiceMappings></ServiceMappings>
+                <ServiceImplementations>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="generateZipLink">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        //selectedRows = me.dummyInfo;
+                                        //me.dummyInfo = selectedRows;
+                                        let date = new Date();
+                                        let now = (date.getMonth() + 1).toString() + date.getDate() + date.getFullYear();
+                                        let filePaths = '';
+                                        let zipFilePath = "/" + now;
+                                        let zipFileName = CN+"_"+now + ".zip";
+                                        let folderPath = now;
+                                        let zipResult;
+                                        let OData = Things["PLM.ENVVariables"].ODATA;
+                                        let WC_URL = Things["PLM.ENVVariables"].WC_URL;
+                                        
+                                        let result = "failed";
+                                        
+                                        try
+                                        {
+                                            if (selectedRows && selectedRows.length > 0) 
+                                            {
+                                                try 
+                                                {
+                                                    Things["NavFileRepository"].DeleteFolder({path: '/' });
+                                                } 
+                                                catch (e) {}
+                                        
+                                                for (var i = 0; i < selectedRows.length; i++)
+                                                {
+                                                    try
+                                                    {
+                                                        let jsonResponse = {};
+                                                        let URL = "";
+                                                        let FileName = "";
+                                        
+                                                        if((selectedRows.rows[i].ID).includes("WTDocument"))
+                                                        {
+                                                            jsonResponse = Things[OData].getRepresentations({
+                                                                ID:selectedRows.rows[i].ID,
+                                                                $expand: "PrimaryContent"
+                                                            });
+                                        
+                                                            URL = jsonResponse.PrimaryContent.Content.URL;
+                                                            FileName = jsonResponse.PrimaryContent.FileName;
+                                                            if(URL) setFilePath(URL,FileName);
+                                                        }
+                                                        else if((selectedRows.rows[i].ID).includes("EPMDocument"))
+                                                        {
+                                                            jsonResponse = Things[OData].getCADRepresentations({
+                                                                CADDocumentId:selectedRows.rows[i].ID                    
+                                                            });
+                                                            URL = jsonResponse.value[0].AdditionalFiles[0].URL;
+                                                            FileName = jsonResponse.value[0].AdditionalFiles[0].FileName;
+                                                            if(URL) setFilePath(URL,FileName);
+                                                        }
+                                                        else if(selectedRows.rows[i].ID.includes('part'))
+                                                        {
+                                                            let partJSONResponse = Things[OData].getPartDocAssociations({
+                                                                PartId:selectedRows.rows[i].ID,
+                                                                $expand: "RelatedCADDoc"
+                                                            });
+                                        
+                                                            if(partJSONResponse.value.length)
+                                                            {
+                                                                partJSONResponse = partJSONResponse.value;
+                                        
+                                                                for(let x = 0; x < partJSONResponse.length; x++)
+                                                                {
+                                                                    try
+                                                                    {
+                                                                        let ID = partJSONResponse[x].RelatedCADDoc.ID;
+                                        
+                                                                        let jsonResponse = Things[OData].getCADRepresentations({
+                                                                            CADDocumentId: ID                    
+                                                                        });
+                                                                        
+                                                                        let URL = jsonResponse.value[0].AdditionalFiles[0].URL;
+                                                                        let FileName = jsonResponse.value[0].AdditionalFiles[0].FileName;
+                                        
+                                                                        if(URL) result = URL.replace("/sslClientAuth", "");
+                                                                        if( URL.includes(WC_URL)) URL = URL.replace(WC_URL,"");
+                                        
+                                                                        if(URL) setFilePath(URL,FileName);
+                                                                    }
+                                                                    catch(e){logger.error(me.name + " >>> getRepresentation >>> Error:"+e+" >>> lineNumber:"+e.lineNumber);}
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    catch(e)
+                                                    {
+                                                        logger.error(me.name + " >>>  Loop Error for ID: "+selectedRows.rows[i].ID+" >>> Error:"+e+" >>> lineNumber:"+e.lineNumber);
+                                                    }
+                                                }
+                                        
+                                                if(filePaths)
+                                                {
+                                                    logger.warn("zipFilePath: "+zipFilePath);
+                                                    logger.warn("zipFileName: "+zipFileName);
+                                                    zipResult = Things["NavFileRepository"].CreateZipArchive({
+                                                        path: zipFilePath,
+                                                        newFileName: zipFileName,
+                                                        files: filePaths
+                                                    });
+                                        
+                                                    if (zipResult) 
+                                                    {
+                                                        let linkResults = Things["NavFileRepository"].GetFileListingWithLinks({
+                                                            path: zipFilePath,
+                                                            nameMask: "*zip*"
+                                                        });
+                                                        result = linkResults.rows[0].downloadLink;
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                result = "Please select the documents to download";
+                                            }
+                                        }
+                                        catch(e)
+                                        {
+                                            logger.error(me.name + " >>> Error:"+e+" >>> lineNumber:"+e.lineNumber);
+                                        }
+                                        
+                                        
+                                        function setFilePath(URL, FileName)
+                                        {
+                                            if( URL.includes(WC_URL))
+                                            {
+                                                URL = URL.replace(WC_URL,"");
+                                            }
+                                        
+                                            let temp = MediaEntities["ptc-windchill-integration-connector-proxy"].StreamToFileRepository({
+                                                filePath: folderPath + "/" + FileName,
+                                                fileRepositoryThing: "NavFileRepository",
+                                                relativeURL: URL
+                                            });
+                                        
+                                            if (temp && temp.status == 200) 
+                                            {
+                                                if (filePaths != '') filePaths += ';' + temp.path;
+                                                else filePaths += temp.path;
+                                            }
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getChangeNoticeDetails">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let OData = Things["PLM.ENVVariables"].ODATA;
+                                        let WC_URL = Things["PLM.ENVVariables"].WC_URL;
+                                        
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.ChangeNotices.DS"
+                                        });
+                                        
+                                        let jsonResponse = Things[OData].getChangeNotices({
+                                            $filter: "contains(Number, '"+CNFilter+"')"
+                                        });
+                                        
+                                        jsonResponse = jsonResponse.value;
+                                        
+                                        for(let x = 0; x < jsonResponse.length; x++)
+                                        {
+                                            let LastModified = jsonResponse[x].LastModified;
+                                        
+                                            if(LastModified) LastModified = LastModified.split('T')[0];
+                                        
+                                            let newEntry = {
+                                                ModifiedBy: jsonResponse[x].ModifiedBy,
+                                                LastModified: LastModified,
+                                                ID: jsonResponse[x].ID, 
+                                                CreatedBy: jsonResponse[x].CreatedBy, 
+                                                DescriptionSummary: jsonResponse[x].DescriptionSummary, 
+                                                VersionID: jsonResponse[x].VersionID, 
+                                                Name: jsonResponse[x].Name, 
+                                                Revision: jsonResponse[x].Revision,
+                                                State: jsonResponse[x].State.Display,
+                                                Number: "<a target=\"_blank\" " +
+                                                "href=\""+WC_URL+"/Windchill/app/#ptc1/tcomp/infoPage?oid=" + jsonResponse[x].ID + "\" " +
+                                                "style=\"" +
+                                                "font-family: inherit;" +
+                                                "font-size: 14px;" +
+                                                "font-weight: inherit;" +
+                                                "line-height: inherit;" +
+                                                "color: #1a73e8;" +
+                                                "text-decoration: underline;" +
+                                                "cursor: pointer;" +
+                                                "\">" +
+                                                jsonResponse[x].Number +
+                                                "</a>", 
+                                                CreatedOn: jsonResponse[x].CreatedOn,
+                                                FolderLocation: jsonResponse[x].FolderLocation,
+                                                CNNumber: jsonResponse[x].Number
+                                            };
+                                        
+                                            result.AddRow(newEntry);
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getChildData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.ResultingObjects.DS"
+                                        });
+                                        
+                                        let partStructure = Things["OTIS.Supplier.T"].getPartStructure({
+                                            ID: id.split("/")[1],
+                                            ChangeNotices: true
+                                        });
+                                        
+                                        let OData = Things["PLM.ENVVariables"].ODATA;
+                                        let WC_URL = Things["PLM.ENVVariables"].WC_URL;
+                                        
+                                        for(let i = 0; i < partStructure.length; i++)
+                                        {
+                                            if(partStructure.rows[i].State == "Approved" || partStructure.rows[i].State == "Released")
+                                            {
+                                                let newEntry = {
+                                                    ID:partStructure.rows[i].partID,
+                                                    Number: "<a target=\"_blank\" " +
+                                                    "href=\""+WC_URL+"/Windchill/app/#ptc1/tcomp/infoPage?oid=" + partStructure.rows[i].partID + "\" " +
+                                                    "style=\"" +
+                                                    "font-family: inherit;" +
+                                                    "font-size: 14px;" +
+                                                    "font-weight: inherit;" +
+                                                    "line-height: inherit;" +
+                                                    "color: #1a73e8;" +
+                                                    "text-decoration: underline;" +
+                                                    "cursor: pointer;" +
+                                                    "\">" +
+                                                    partStructure.rows[i].PartNumber +
+                                                    "</a>",
+                                                    Name: partStructure.rows[i].PartName,
+                                                    State: partStructure.rows[i].State, 
+                                                    hasChildren: partStructure.rows[i].hasChildren,
+                                                    CreatedBy: partStructure.rows[i].CreatedBy, 
+                                                    LastModified: partStructure.rows[i].LastModified, 
+                                                    ObjectType: 'Part',
+                                                    Version:partStructure.rows[i].Version,
+                                                    ModifiedBy: partStructure.rows[i].ModifiedBy,
+                                                    parentId: id,
+                                                    id:partStructure.rows[i].partID
+                                                };
+                                                result.AddRow(newEntry);
+                                            }
+                                        }
+                                        
+                                        //result = partStructure;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getDistinctTypes">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.NameValue.DS"
+                                        });
+                                        
+                                        let distinct = Resources["InfoTableFunctions"].Distinct({
+                                        	t: Data,
+                                        	columns: "ObjectType"
+                                        });
+                                        
+                                        for(let x = 0; x < distinct.length; x++)
+                                        {
+                                            result.AddRow({ name: distinct.rows[x].ObjectType, value: distinct.rows[x].ObjectType });
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getItemsData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        result = Things['PTC.Nav.DrawingsListBusinessLogicThing'].GetItemsData({
+                                            configuration: configuration,
+                                            input:input,
+                                            additionalData:additionalData
+                                        });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getPartStructure">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "ServiceBOM",
+                                            dataShapeName: "PLM.PartStructure.DS"
+                                        });
+                                        try
+                                        {
+                                            let inputJSON = Things["ptc-windchill-OData-connector"].getBOM({
+                                                additionalQuery: undefined,
+                                                $expand: "Components($levels=max;$expand=Part,PartUse)",
+                                                ID: ID,
+                                                PathFilterWithSiblings: undefined ,
+                                                $select: undefined,
+                                                NavigationCriteria: undefined 
+                                            });
+                                        
+                                            let data;
+                                            try { data = inputJSON;} 
+                                            catch (e) { }
+                                        
+                                            var nextId = 1;
+                                        
+                                            function addComponent(node, parentRowId)
+                                            {
+                                                if (!node) { return;}
+                                        
+                                                let currentId = nextId++;
+                                        
+                                                // Compute hasChildren flag from JSON
+                                                let hasKids = !!(node.Components && node.Components.length > 0);
+                                                if (node.HasChildren === true) hasKids = true;
+                                        
+                                                // Quantity from PartUse block if available
+                                                let qty = '';
+                                                if (node.PartUse && typeof node.PartUse.Quantity !== "undefined") 
+                                                {
+                                                    qty = node.PartUse.Quantity;
+                                                }
+                                        
+                                                // Add row to result
+                                                result.AddRow({
+                                                    partID: node.Part.ID,
+                                                    id: node.PVTreeId,
+                                                    parentId: node.PVParentTreeId,
+                                                    hasChildren: hasKids,
+                                                    PartName: node.PartName || "",
+                                                    PartNumber: node.PartNumber || "",
+                                                    Quantity: qty,
+                                                    Level: (node.PVParentTreeId.match(/\//g) || []).length,
+                                                    ModifiedBy: node.Part.ModifiedBy,
+                                                    LastModified: (node.Part.LastModified) ? (node.Part.LastModified).split('T')[0] : "",
+                                                    DefaultUnit: node.Part.DefaultUnit,
+                                                    CreatedBy: node.Part.CreatedBy,
+                                                    Revision: node.Part.Revision,
+                                                    State: node.Part.State.Display,
+                                                    AssemblyMode: node.Part.AssemblyMode.Display,
+                                                    Version: node.Part.Version
+                                                });
+                                        
+                                                // Recurse into children
+                                                if (hasKids && node.Components) 
+                                                {
+                                                    for (var i = 0; i < node.Components.length; i++)
+                                                    {
+                                                        addComponent(node.Components[i], currentId);
+                                                    }
+                                                }
+                                            }
+                                        
+                                            if (data && data.Components && data.Components.length > 0) 
+                                            {
+                                                for (var r = 0; r < data.Components.length; r++)
+                                                {
+                                                    addComponent(data.Components[r], 0);
+                                                }
+                                            } 
+                                            else  {}
+                                        }
+                                        catch(e)
+                                        {
+                                            logger.error(me.name + '>>> getPartStructure >>> Error:'+e+' >>> LineNumber:'+e.lineNumber);
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getRepresentation">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let jsonResponse = {};
+                                        let result = "";
+                                        //me.dummyInfo = selectedRows;
+                                        let OData = Things["PLM.ENVVariables"].ODATA;
+                                        let WC_URL = Things["PLM.ENVVariables"].WC_URL;
+                                        if(selectedRows.length > 1) result = me.generateZipLink({selectedRows: selectedRows, CN:CN});
+                                        
+                                        else
+                                        {
+                                            try
+                                            {
+                                                if(ID.includes("WTDocument"))
+                                                {
+                                                    jsonResponse = Things[OData].getRepresentations({
+                                                        ID:ID,
+                                                        $expand: "PrimaryContent"
+                                                    });
+                                        
+                                                    result = jsonResponse.PrimaryContent.Content.URL;
+                                                    if(result) result = result.replace("/sslClientAuth", "");
+                                                }
+                                                else if(ID.includes("EPMDocument"))
+                                                {
+                                                    jsonResponse = Things[OData].getCADRepresentations({
+                                                        CADDocumentId:ID
+                                                    });
+                                        
+                                                    result = jsonResponse.value[0].AdditionalFiles[0].URL;
+                                                    if(result) result = result.replace("/sslClientAuth", "");
+                                                }
+                                                else if(ID.includes('part'))
+                                                {
+                                                    let partJSONResponse = Things[OData].getPartDocAssociations({
+                                                        PartId:ID,
+                                                        $expand: "RelatedCADDoc"
+                                                    });
+                                        
+                                                    if(partJSONResponse.value.length)
+                                                    {
+                                                        partJSONResponse = partJSONResponse.value;
+                                        
+                                                        for(let x = 0; x < partJSONResponse.length; x++)
+                                                        {
+                                                            try
+                                                            {
+                                                                let ID = partJSONResponse[x].RelatedCADDoc.ID;
+                                                                let jsonResponse = Things[OData].getCADRepresentations({
+                                                                    CADDocumentId: ID                    
+                                                                });
+                                                                
+                                                                let URL = jsonResponse.value[0].AdditionalFiles[0].URL;
+                                        
+                                                                if(URL) result = URL.replace("/sslClientAuth", "");
+                                                            }
+                                                            catch(e){logger.error(me.name + " >>> getRepresentation >>> Error:"+e+" >>> lineNumber:"+e.lineNumber);}
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            catch(e)
+                                            {
+                                                logger.error(me.name + " >>> getRepresentation >>> Error:"+e+" >>> lineNumber:"+e.lineNumber);
+                                            }
+                                        }
+                                        
+                                        if(result == "failed") result  = "";
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getResultingObjects">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.ResultingObjects.DS"
+                                        });
+                                        
+                                        let OData = Things["PLM.ENVVariables"].ODATA;
+                                        let WC_URL = Things["PLM.ENVVariables"].WC_URL;
+                                        
+                                        if(query != "All" && query != "" && query)
+                                        {
+                                            result = Resources["InfoTableFunctions"].Query({
+                                                t: data,
+                                                query: {
+                                                    "filters": {
+                                                        "type": "EQ",
+                                                        "fieldName": "ObjectType",
+                                                        "value": query
+                                                    }
+                                                }
+                                            });
+                                        }
+                                        else if(query == "All" && data.length)
+                                        {
+                                            result = data;
+                                        }
+                                        else
+                                        {
+                                            try
+                                            {
+                                                let jsonResponse = Things[OData].getChangeNotices({
+                                                    $filter: "ID eq '"+ChangeNoticeID+"'",
+                                                    $expand: "ImplementationPlan"
+                                                });
+                                        
+                                                let ImplementationPlan = jsonResponse.value[0].ImplementationPlan;
+                                        
+                                                for(let x = 0; x < ImplementationPlan.length; x++)
+                                                {
+                                                    let changeTaskDetails = Things[OData].getChangeTaskDetails({
+                                                        $expand: "ResultingObjects",
+                                                        ID: ImplementationPlan[x].ID
+                                                    });
+                                        
+                                                    let ResultingObjects = changeTaskDetails.ResultingObjects;
+                                        
+                                                    for(let j = 0; j < ResultingObjects.length; j++)
+                                                    {
+                                                        let LastModified = ResultingObjects[j].LastModified;
+                                        
+                                                        if(LastModified) LastModified = LastModified.split('T')[0];
+                                                        if(ResultingObjects[j].State.Display == "Approved" || ResultingObjects[j].State.Display == "Released")
+                                                        {
+                                                            let newEntry = {
+                                                                VersionID: ResultingObjects[j].VersionID, 
+                                                                CreatedBy: ResultingObjects[j].CreatedBy, 
+                                                                ModifiedBy: ResultingObjects[j].ModifiedBy, 
+                                                                Name: ResultingObjects[j].Name, 
+                                                                LastModified: LastModified, 
+                                                                ObjectType: ResultingObjects[j].ObjectType, 
+                                                                Number:"<a target=\"_blank\" " +
+                                                                "href=\""+WC_URL+"/Windchill/app/#ptc1/tcomp/infoPage?oid=" + ResultingObjects[j].ID + "\" " +
+                                                                "style=\"" +
+                                                                "font-family: inherit;" +
+                                                                "font-size: 14px;" +
+                                                                "font-weight: inherit;" +
+                                                                "line-height: inherit;" +
+                                                                "color: #1a73e8;" +
+                                                                "text-decoration: underline;" +
+                                                                "cursor: pointer;" +
+                                                                "\">" +
+                                                                ResultingObjects[j].Number +
+                                                                "</a>",
+                                                                Revision: ResultingObjects[j].Revision, 
+                                                                Version: ResultingObjects[j].Version, 
+                                                                State: ResultingObjects[j].State.Display,
+                                                                CreatedOn: ResultingObjects[j].CreatedOn,
+                                                                ID: ResultingObjects[j].ID,
+                                                                parentId: ResultingObjects[j].ID,
+                                                                hasChildren: (ResultingObjects[j].ObjectType == 'Part') ? true : false,
+                                                                id: "/"+ResultingObjects[j].ID
+                                                            };
+                                                            result.AddRow(newEntry);
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            catch(e)
+                                            {
+                                                logger.error(me.name + " >>> getResultingObjects >>> Error: "+e+" >>> LineNumber:"+e.lineNumber);
+                                            }
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="test">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result;
+                                        let date = new Date();
+                                        let now = (date.getMonth() + 1).toString() + date.getDate() + date.getFullYear();
+                                        try
+                                        {
+                                            let partJSONResponse = Things["ptc-windchill-OData-connector"].getPartDocAssociations({
+                                                PartId:oid,
+                                                $expand: "RelatedCADDoc"
+                                            });
+                                        
+                                            let filePaths = '';
+                                            let zipFilePath = "/" + now;
+                                            let zipFileName = now + ".zip";
+                                            let folderPath = now;
+                                        
+                                            //result = partJSONResponse.value;
+                                        
+                                            if(partJSONResponse.value.length)
+                                            {
+                                                partJSONResponse = partJSONResponse.value;
+                                        
+                                                for(let x = 0; x < partJSONResponse.length; x++)
+                                                {
+                                                    try
+                                                    {
+                                                        let ID = partJSONResponse[x].RelatedCADDoc.ID;
+                                        
+                                                        logger.warn('ID: '+ID);
+                                        
+                                                        let jsonResponse = Things["ptc-windchill-OData-connector"].getCADRepresentations({
+                                                            CADDocumentId: ID                    
+                                                        });
+                                        
+                                                        let URL = jsonResponse.value[0].AdditionalFiles[0].URL;
+                                                        let FileName = jsonResponse.value[0].AdditionalFiles[0].FileName;
+                                        
+                                                        if( URL.includes("https://windchill-dev1.otis.com"))
+                                                        {
+                                                            URL = URL.replace("https://windchill-dev1.otis.com","");
+                                                        }
+                                        
+                                                        logger.warn('URL: '+URL);
+                                        
+                                                        let temp = MediaEntities["ptc-windchill-integration-connector-proxy"].StreamToFileRepository({
+                                                            filePath: folderPath + "/" + FileName,
+                                                            fileRepositoryThing: "NavFileRepository",
+                                                            relativeURL: URL
+                                                        });
+                                        
+                                                        if (temp && temp.status == 200) 
+                                                        {
+                                                            if (filePaths != '') filePaths += ';' + temp.path;
+                                                            else filePaths += temp.path;
+                                                        }
+                                                    }
+                                                    catch(e)
+                                                    {
+                                                        logger.error(me.name + " >>> for loop error, Error: "+e+" LineNuumber:"+ e.linNumber);
+                                                    }
+                                                }
+                                        
+                                                let zipResult = Things["NavFileRepository"].CreateZipArchive({
+                                                    path: zipFilePath,
+                                                    newFileName: zipFileName ,
+                                                    files: filePaths
+                                                });
+                                        
+                                                if (zipResult) 
+                                                {
+                                                    let linkResults = Things["NavFileRepository"].GetFileListingWithLinks({
+                                                        path: zipFilePath,
+                                                        nameMask: "*zip*"
+                                                    });
+                                                    result = linkResults.rows[0].downloadLink;
+                                                }
+                                            }
+                                        }
+                                        catch(e)
+                                        {
+                                            logger.error("Error:"+e+" lineNumber:"+e.lineNumber);
+                                        }
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                </ServiceImplementations>
+                <Subscriptions></Subscriptions>
+            </ThingShape>
+            <PropertyBindings></PropertyBindings>
+            <RemotePropertyBindings></RemotePropertyBindings>
+            <RemoteServiceBindings></RemoteServiceBindings>
+            <RemoteEventBindings></RemoteEventBindings>
+            <AlertConfigurations>
+                <AlertDefinitions
+                 name="dummyInfo"></AlertDefinitions>
+                <AlertDefinitions
+                 name="dummyJson"></AlertDefinitions>
+                <AlertDefinitions
+                 name="zipJson"></AlertDefinitions>
+            </AlertConfigurations>
+            <ImplementedShapes></ImplementedShapes>
+            <ThingProperties>
+                <dummyJson>
+                    <Value>
+                        <json>
+                        <![CDATA[
+                        {"@odata.context":"https://windchill-dev1.otis.com/Windchill/sslClientAuth/servlet/odata/v3/Visualization/$metadata#Representations","@PTC.AppliedContainerContext.LocalTimeZone":"Etc/UTC","value":[{"TwoDThumbnailURL":{"LastModified":"2024-08-19T14:34:53Z","Format":"JPEG Image","FileName":"aaa712ak1_formed1_prt.jpg","Label":"aaa712ak1_formed1_prt.jpg","ID":"OR:wt.content.ApplicationData:59475233952","CreatedOn":"2024-08-19T14:34:53Z","URL":"https://windchill-dev1.otis.com/Windchill/sslClientAuth/servlet/WindchillAuthGW/wt.fv.master.RedirectDownload/redirectDownload/aaa712ak1_formed1_prt.jpg?u8&redirect=true&ContentHolder=wt.viewmarkup.DerivedImage%3A59475233946&HttpOperationItem=wt.content.ApplicationData%3A59475233952&forceDownload=true","MimeType":"image/jpeg","FileSize":3877},"Description":"Publish evaluate-rules-on-republish=\"true\"","CreoViewURL":{"Label":"default","URL":"creoview://?wcparams=eyJhdHRyaWJ1dGVzIjp7InVybGJhc2UiOiJodHRwczovL3dpbmRjaGlsbC1kZXYxLm90aXMuY29tL1dpbmRjaGlsbCIsInNlc3Npb25pZCI6IllCeVJLTEVjbXJWQUEyWkZZclU2WDRsYUFYVS40YWgiLCJ1c2VyaWQiOiJKYWluU2FuZCJ9LCJpZCI6ImN2In0="},"DefaultRepresentation":true,"HasBoundingBox":false,"Name":"default","LastModified":"2024-08-19T14:34:53Z","ThreeDThumbnailURL":{"LastModified":"2024-08-19T14:34:53Z","Format":"Unknown","FileName":"aaa712ak1_formed1_prt.pvt","Label":"aaa712ak1_formed1_prt.pvt","ID":"OR:wt.content.ApplicationData:59475233958","CreatedOn":"2024-08-19T14:34:53Z","URL":"https://windchill-dev1.otis.com/Windchill/sslClientAuth/servlet/WindchillAuthGW/com.ptc.wvs.server.util.WVSContentHelper/redirectDownload/aaa712ak1_formed1_prt.pvt?ContentHolder=wt.viewmarkup.DerivedImage%3A59475233946&HttpOperationItem=wt.content.ApplicationData%3A59475233958&u8=1","MimeType":"x-unknown/x-unknown","FileSize":5787},"OutOfDate":false,"AdditionalFiles":[],"BoundingBox":[0,0,0,0,0,0],"FormatName":"NONE","HasOctree":false,"CreatedOn":"2024-08-19T14:34:53Z","ID":"OR:wt.viewmarkup.DerivedImage:59475233946"}]}
+                        ]]>
+                        </json>
+                    </Value>
+                    <Timestamp>2026-01-09T15:32:24.613Z</Timestamp>
+                    <Quality>GOOD</Quality>
+                </dummyJson>
+                <zipJson>
+                    <Value>
+                        <json>
+                        <![CDATA[
+                        {}
+                        ]]>
+                        </json>
+                    </Value>
+                    <Timestamp>2026-01-11T14:51:04.952Z</Timestamp>
+                    <Quality>GOOD</Quality>
+                </zipJson>
+                <dummyInfo>
+                    <Value>
+                        <infoTable>
+                            <DataShape>
+                                <FieldDefinitions>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="CreatedBy"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="CreatedOn"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="BOOLEAN"
+                                     description=""
+                                     name="hasChildren"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="ID"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="id"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="LastModified"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="ModifiedBy"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="Name"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="Number"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="ObjectType"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="parentId"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="Revision"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="State"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="Version"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="VersionID"
+                                     ordinal="0"></FieldDefinition>
+                                </FieldDefinitions>
+                            </DataShape>
+                            <Rows>
+                                <Row>
+                                    <CreatedBy>
+                                    <![CDATA[
+                                    Sharma, VISHAL
+                                    ]]>
+                                    </CreatedBy>
+                                    <CreatedOn>
+                                    <![CDATA[
+                                    2024-12-05T06:30:48Z
+                                    ]]>
+                                    </CreatedOn>
+                                    <ID>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596439
+                                    ]]>
+                                    </ID>
+                                    <LastModified>
+                                    <![CDATA[
+                                    2024-12-05
+                                    ]]>
+                                    </LastModified>
+                                    <ModifiedBy>
+                                    <![CDATA[
+                                    Sharma, VISHAL
+                                    ]]>
+                                    </ModifiedBy>
+                                    <Name>
+                                    <![CDATA[
+                                    SILL SUPPORTS STAINLESS CCD-J TLD P07B
+                                    ]]>
+                                    </Name>
+                                    <Number>
+                                    <![CDATA[
+                                    <a target="_blank" href="https://windchill-dev1.otis.com/Windchill/app/#ptc1/tcomp/infoPage?oid=OR:wt.part.WTPart:59858596439" style="font-family: inherit;font-size: 14px;font-weight: inherit;line-height: inherit;color: #1a73e8;text-decoration: underline;cursor: pointer;">JAA23221A_G11</a>
+                                    ]]>
+                                    </Number>
+                                    <ObjectType>
+                                    <![CDATA[
+                                    Part
+                                    ]]>
+                                    </ObjectType>
+                                    <Revision>
+                                    <![CDATA[
+                                    A
+                                    ]]>
+                                    </Revision>
+                                    <State>
+                                    <![CDATA[
+                                    Released
+                                    ]]>
+                                    </State>
+                                    <Version>
+                                    <![CDATA[
+                                    A.1 (Design)
+                                    ]]>
+                                    </Version>
+                                    <VersionID>
+                                    <![CDATA[
+                                    VR:wt.part.WTPart:59858596420
+                                    ]]>
+                                    </VersionID>
+                                    <hasChildren>true</hasChildren>
+                                    <id>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596439:;/OR:wt.part.WTPart:59858596439
+                                    ]]>
+                                    </id>
+                                    <parentId>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596439
+                                    ]]>
+                                    </parentId>
+                                </Row>
+                                <Row>
+                                    <CreatedBy>
+                                    <![CDATA[
+                                    Sharma, VISHAL
+                                    ]]>
+                                    </CreatedBy>
+                                    <CreatedOn>
+                                    <![CDATA[
+                                    2024-12-05T06:30:48Z
+                                    ]]>
+                                    </CreatedOn>
+                                    <ID>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596440
+                                    ]]>
+                                    </ID>
+                                    <LastModified>
+                                    <![CDATA[
+                                    2024-12-05
+                                    ]]>
+                                    </LastModified>
+                                    <ModifiedBy>
+                                    <![CDATA[
+                                    Sharma, VISHAL
+                                    ]]>
+                                    </ModifiedBy>
+                                    <Name>
+                                    <![CDATA[
+                                    SILL SUPPORTS STAINLESS CCD-J TLD P07B
+                                    ]]>
+                                    </Name>
+                                    <Number>
+                                    <![CDATA[
+                                    <a target="_blank" href="https://windchill-dev1.otis.com/Windchill/app/#ptc1/tcomp/infoPage?oid=OR:wt.part.WTPart:59858596440" style="font-family: inherit;font-size: 14px;font-weight: inherit;line-height: inherit;color: #1a73e8;text-decoration: underline;cursor: pointer;">JAA23221A13</a>
+                                    ]]>
+                                    </Number>
+                                    <ObjectType>
+                                    <![CDATA[
+                                    Part
+                                    ]]>
+                                    </ObjectType>
+                                    <Revision>
+                                    <![CDATA[
+                                    A
+                                    ]]>
+                                    </Revision>
+                                    <State>
+                                    <![CDATA[
+                                    Released
+                                    ]]>
+                                    </State>
+                                    <Version>
+                                    <![CDATA[
+                                    A.1 (Design)
+                                    ]]>
+                                    </Version>
+                                    <VersionID>
+                                    <![CDATA[
+                                    VR:wt.part.WTPart:59858596421
+                                    ]]>
+                                    </VersionID>
+                                    <hasChildren>true</hasChildren>
+                                    <id>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596440:;/OR:wt.part.WTPart:59858596440
+                                    ]]>
+                                    </id>
+                                    <parentId>
+                                    <![CDATA[
+                                    OR:wt.part.WTPart:59858596440
+                                    ]]>
+                                    </parentId>
+                                </Row>
+                            </Rows>
+                        </infoTable>
+                    </Value>
+                    <Timestamp>2026-01-09T04:56:31.029Z</Timestamp>
+                    <Quality>GOOD</Quality>
+                </dummyInfo>
+            </ThingProperties>
+        </Thing>
+    </Things>
+</Entities>
