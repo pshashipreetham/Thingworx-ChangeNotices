@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Things>
+        <Thing
+         description=""
+         documentationContent=""
+         effectiveThingPackage="ConfiguredThing"
+         enabled="true"
+         homeMashup=""
+         identifier=""
+         inheritedValueStream=""
+         name="OTIS.ChangeManagement.T"
+         projectName="PLM.Base"
+         published="false"
+         tags=""
+         thingTemplate="GenericThing"
+         valueStream="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+            <ThingShape>
+                <PropertyDefinitions></PropertyDefinitions>
+                <ServiceDefinitions>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getData">
+                        <ResultType
+                         aspect.dataShape="OTIS.ChangeRequestTrendShape.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getGridData">
+                        <ResultType
+                         aspect.dataShape="OTIS.BOM.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                </ServiceDefinitions>
+                <EventDefinitions></EventDefinitions>
+                <ServiceMappings></ServiceMappings>
+                <ServiceImplementations>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "ChangeRequestTrends",
+                                            dataShapeName: "OTIS.ChangeRequestTrendShape.DS"
+                                        });
+                                        
+                                         
+                                        result.AddRow({ Week: "W1", Opened: 45, Closed: 38 });
+                                        result.AddRow({ Week: "W2", Opened: 52, Closed: 41 });
+                                        result.AddRow({ Week: "W3", Opened: 48, Closed: 45 });
+                                        result.AddRow({ Week: "W4", Opened: 61, Closed: 52 });
+                                        result.AddRow({ Week: "W5", Opened: 56, Closed: 58 });
+                                        result.AddRow({ Week: "W6", Opened: 50, Closed: 54 });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getGridData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        // CreateInfoTableFromDataShape(infoTableName:STRING("InfoTable"), dataShapeName:STRING):INFOTABLE(OTIS.BOM.DS)
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.BOM.DS"
+                                        });
+                                        
+                                        
+                                        // Root Assembly (E-BOM)
+                                        result.AddRow({ id: 1, parentId: 0, hasChildren: true, identity: "  EB-1001 Motor Controller Assembly", bom: "E-BOM", qty: "Qty: 1" });
+                                        
+                                        // EB-1002 PCB (E-BOM child)
+                                        result.AddRow({ id: 2, parentId: 1, hasChildren: true, identity: "  EB-1002 Control Board PCB", bom: "E-BOM", qty: "Qty: 1" });
+                                        
+                                        // Components under Control Board PCB
+                                        result.AddRow({ id: 3, parentId: 2, hasChildren: false, identity: "  EB-1003 Microcontroller IC", bom: "E-BOM", qty: "Qty: 1" });
+                                        result.AddRow({ id: 4, parentId: 2, hasChildren: false, identity: "  EB-1004 Power Regulator", bom: "E-BOM", qty: "Qty: 1" });
+                                        result.AddRow({ id: 5, parentId: 2, hasChildren: false, identity: "  EB-1005 Connector Assembly", bom: "E-BOM", qty: "Qty: 1" });
+                                        
+                                        // MB-2001 Assembly (M-BOM)
+                                        result.AddRow({ id: 6, parentId: 1, hasChildren: true, identity: "  MB-2001 Motor Assembly - Plant A", bom: "M-BOM", qty: "Qty: 1" });
+                                        
+                                        // M-BOM children
+                                        result.AddRow({ id: 7, parentId: 6, hasChildren: false, identity: "  MB-2002 Pre-assembled PCB Module", bom: "M-BOM", qty: "Qty: 1" });
+                                        result.AddRow({ id: 8, parentId: 6, hasChildren: false, identity: "  MB-2003 Housing with Inserts", bom: "M-BOM", qty: "Qty: 1" });
+                                        
+                                        // SB-3001 Kit (S-BOM)
+                                        result.AddRow({ id: 9, parentId: 1, hasChildren: true, identity: "  SB-3001 Motor Service Kit", bom: "S-BOM", qty: "Qty: 1" });
+                                        
+                                        // S-BOM children
+                                        result.AddRow({ id: 10, parentId: 9, hasChildren: false, identity: "  SB-3002 Replacement Control Board", bom: "S-BOM", qty: "Qty: 1" });
+                                        result.AddRow({ id: 11, parentId: 9, hasChildren: false, identity: "  SB-3003 Installation Guide", bom: "S-BOM", qty: "Qty: 1" });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                </ServiceImplementations>
+                <Subscriptions></Subscriptions>
+            </ThingShape>
+            <PropertyBindings></PropertyBindings>
+            <RemotePropertyBindings></RemotePropertyBindings>
+            <RemoteServiceBindings></RemoteServiceBindings>
+            <RemoteEventBindings></RemoteEventBindings>
+            <AlertConfigurations></AlertConfigurations>
+            <ImplementedShapes></ImplementedShapes>
+            <ThingProperties></ThingProperties>
+        </Thing>
+    </Things>
+</Entities>

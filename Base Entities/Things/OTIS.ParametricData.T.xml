@@ -1,0 +1,984 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Things>
+        <Thing
+         description=""
+         documentationContent=""
+         effectiveThingPackage="ConfiguredThing"
+         enabled="true"
+         homeMashup=""
+         identifier=""
+         inheritedValueStream=""
+         name="OTIS.ParametricData.T"
+         projectName="PLM.Base"
+         published="false"
+         tags=""
+         thingTemplate="GenericThing"
+         valueStream="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+            <ThingShape>
+                <PropertyDefinitions>
+                    <PropertyDefinition
+                     aspect.dataChangeType="VALUE"
+                     aspect.isIndexed="false"
+                     aspect.isPersistent="true"
+                     baseType="INFOTABLE"
+                     category=""
+                     description=""
+                     isLocalOnly="false"
+                     name="Data"
+                     ordinal="3"></PropertyDefinition>
+                    <PropertyDefinition
+                     aspect.dataChangeType="VALUE"
+                     aspect.dataShape="OTIS.NameValue.DS"
+                     aspect.isIndexed="false"
+                     aspect.isPersistent="true"
+                     baseType="INFOTABLE"
+                     category=""
+                     description=""
+                     isLocalOnly="false"
+                     name="TableColumn"
+                     ordinal="2"></PropertyDefinition>
+                </PropertyDefinitions>
+                <ServiceDefinitions>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addCollection">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addData">
+                        <ResultType
+                         baseType="NOTHING"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="column"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="GUID"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description=""
+                             name="value"
+                             ordinal="2"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addDataToProp">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             aspect.dataShape="OTIS.NameValue.DS"
+                             baseType="INFOTABLE"
+                             description=""
+                             name="SelectedData"
+                             ordinal="1"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addInputParameters">
+                        <ResultType
+                         aspect.dataShape="OTIS.ParamericInputData.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addPopupData">
+                        <ResultType
+                         aspect.dataShape="OTIS.Popup.MU"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="addToDataProp">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions>
+                            <FieldDefinition
+                             baseType="GUID"
+                             description=""
+                             name="GUID"
+                             ordinal="1"></FieldDefinition>
+                        </ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getColumnsData">
+                        <ResultType
+                         aspect.dataShape="OTIS.NameValue.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getPropData">
+                        <ResultType
+                         aspect.dataShape="OTIS.NameValue.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="selectParameters">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="setGUID">
+                        <ResultType
+                         aspect.dataShape="OTIS.ColumnsDataCache.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="test">
+                        <ResultType
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                </ServiceDefinitions>
+                <EventDefinitions></EventDefinitions>
+                <ServiceMappings></ServiceMappings>
+                <ServiceImplementations>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addCollection">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        result = me.TableColumn;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["CurrentSessionInfo"].GetGlobalSessionValues().AddColumnsDataPopUpCache;
+                                        
+                                        result.AddRow({popupGUID: GUID, column: column,  value: value});
+                                        
+                                        Resources["CurrentSessionInfo"].SetGlobalSessionInfoTableValue({
+                                        	name: 'AddColumnsDataPopUpCache',
+                                        	value: result
+                                        });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addDataToProp">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        pause(1000);
+                                        
+                                        //me.TableColumn = SelectedData;
+                                        
+                                        let sessionData = Resources["CurrentSessionInfo"].GetGlobalSessionValues().AddColumnsDataPopUpCache;
+                                        
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTable();
+                                        
+                                        for(let x = 0; x < sessionData.length; x++)
+                                        {
+                                            if(sessionData.rows[x].column)
+                                            result.AddField({"name": sessionData.rows[x].column, "baseType":"STRING"});
+                                        }
+                                        
+                                        let newEntry = {};
+                                        for(let x = 0; x < sessionData.length; x++)
+                                        {
+                                            if(sessionData.rows[x].value)
+                                            newEntry[sessionData.rows[x].column] = sessionData.rows[x].value;
+                                        }
+                                        
+                                        result.AddRow(newEntry);
+                                        
+                                        me.Data = result;
+                                        pause(1000);
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addInputParameters">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let data = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.ParamericInputData.DS"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "LCD",
+                                            description: "Variable car panel width in CD direction",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "[105,600]"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "CH",
+                                            description: "Car inside height",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "MM-Millimeter",
+                                            allowedValues: "[2100,2300]"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NBRAID71",
+                                            description: "Number of rigid aid pan 71",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "0,1"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NBRAID72",
+                                            description: "Number of rigid aid pan 72",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "0,1"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NBRAID91",
+                                            description: "Number of rigid aid pan 91",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "0,1"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NBRAID92",
+                                            description: "Number of rigid aid pan 92",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "0,1"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "CARLTHK",
+                                            description: "Car Lining Thickness",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "MM-Millimeter",
+                                            allowedValues: "0,15"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NBENT",
+                                            description: "Number of entrances",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "1,2"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "CARTHK",
+                                            description: "Car enclosure panel thickness",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "MM-Millimeter",
+                                            allowedValues: "1.2,1.5"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "FFOFF",
+                                            description: "Finished floor offset",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "20,45"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "NCD",
+                                            description: "Number of car panel in CD direction",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "NONE-No unit",
+                                            allowedValues: "3,5"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: "PANW",
+                                            description: "Car panel width of variable fixed-width cent",
+                                            state: "In Work",
+                                            parameterType: "Global",
+                                            UOM: "MM-Millimeter",
+                                            allowedValues: "350,500,600"
+                                        });
+                                        
+                                        result = data;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addPopupData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        // CreateInfoTableFromDataShape(infoTableName:STRING("InfoTable"), dataShapeName:STRING):INFOTABLE(OTIS.Popup.MU)
+                                        let data = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.Popup.MU"
+                                        });
+                                        
+                                        data.AddRow({
+                                            name: undefined, // STRING
+                                            description: undefined, // STRING
+                                            state: undefined, // STRING
+                                            parameterType: undefined, // STRING
+                                            UOM: undefined, // STRING
+                                            allowedValues: undefined // STRING
+                                        });
+                                        
+                                        result=data;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="addToDataProp">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let propData = me.Data;
+                                        
+                                        let sessionData = Resources["CurrentSessionInfo"].GetGlobalSessionValues().AddColumnsDataPopUpCache;
+                                        
+                                        //let result = Resources["InfoTableFunctions"].CreateInfoTable();
+                                        
+                                        //let propData1 = me.TableColumn;
+                                        //
+                                        //for(let y = 0; y < propData1.length; y++)
+                                        //{
+                                        //    result.AddField({'name': propData1.rows[y].name,baseType: "STRING"});
+                                        //}
+                                        
+                                        result = sessionData;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getColumnsData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        // CreateInfoTableFromDataShape(infoTableName:STRING("InfoTable"), dataShapeName:STRING):INFOTABLE(OTIS.NameValue.DS)
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.NameValue.DS"
+                                        });
+                                        
+                                        
+                                        
+                                        result.AddRow({ name: "BH",  value: "08894"});
+                                        result.AddRow({ name: "COLOR",  value: "08893"});
+                                        result.AddRow({ name: "DBFLR",  value: "08896"});
+                                        result.AddRow({ name: "DL",  value: "02783"});
+                                        result.AddRow({ name: "FMARK",  value: "08895"});
+                                        result.AddRow({ name: "LandingDoorFront",  value: "08867"});
+                                        result.AddRow({ name: "LandingDoorRear",  value: "08866"});
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getPropData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        result = me.TableColumn;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="selectParameters">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTable();
+                                        
+                                        let propData = me.TableColumn;
+                                        
+                                        for(let y = 0; y < propData.length; y++)
+                                        {
+                                            result.AddField({'name': propData.rows[y].name,baseType: "STRING"});
+                                        }
+                                        //
+                                        //result.AddField({'name':"CH_New",baseType: "STRING"});
+                                        //result.AddField({'name':"Dim11",baseType: "STRING"});
+                                        //
+                                        //result.AddRow({Dim11: '', CH_New: ''});
+                                        
+                                        result = me.Data;
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="setGUID">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "InfoTable",
+                                            dataShapeName: "OTIS.ColumnsDataCache.DS"
+                                        });
+                                        
+                                        result.AddRow({
+                                            popupGUID: generateGUID(), 
+                                            column: undefined, 
+                                            value: undefined
+                                        });
+                                        
+                                        Resources["CurrentSessionInfo"].SetGlobalSessionInfoTableValue({
+                                        	name: 'AddColumnsDataPopUpCache',
+                                        	value: result
+                                        });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="test">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        let sessionData = Resources["CurrentSessionInfo"].GetGlobalSessionValues().AddColumnsDataPopUpCache;
+                                        result = sessionData;
+                                        
+                                        //let result = Resources["InfoTableFunctions"].CreateInfoTable();
+                                        //
+                                        //for(let x = 0; x < sessionData.length; x++)
+                                        //{
+                                        //    if(sessionData.rows[x].column)
+                                        //    result.AddField({"name": sessionData.rows[x].column, "baseType":"STRING"});
+                                        //}
+                                        //
+                                        //let newEntry = {};
+                                        //for(let x = 0; x < sessionData.length; x++)
+                                        //{
+                                        //    if(sessionData.rows[x].value)
+                                        //    newEntry[sessionData.rows[x].column] = sessionData.rows[x].value;
+                                        //}
+                                        //
+                                        //result.AddRow(newEntry);
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                </ServiceImplementations>
+                <Subscriptions></Subscriptions>
+            </ThingShape>
+            <PropertyBindings></PropertyBindings>
+            <RemotePropertyBindings></RemotePropertyBindings>
+            <RemoteServiceBindings></RemoteServiceBindings>
+            <RemoteEventBindings></RemoteEventBindings>
+            <AlertConfigurations>
+                <AlertDefinitions
+                 name="Data"></AlertDefinitions>
+                <AlertDefinitions
+                 name="TableColumn"></AlertDefinitions>
+            </AlertConfigurations>
+            <ImplementedShapes></ImplementedShapes>
+            <ThingProperties>
+                <Data>
+                    <Value>
+                        <infoTable>
+                            <DataShape>
+                                <FieldDefinitions>
+                                    <FieldDefinition
+                                     baseType="STRING"
+                                     description=""
+                                     name="DBFLR"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     baseType="STRING"
+                                     description=""
+                                     name="FMARK"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     baseType="STRING"
+                                     description=""
+                                     name="LandingDoorFront"
+                                     ordinal="0"></FieldDefinition>
+                                </FieldDefinitions>
+                            </DataShape>
+                            <Rows>
+                                <Row>
+                                    <DBFLR>
+                                    <![CDATA[
+                                    76
+                                    ]]>
+                                    </DBFLR>
+                                    <FMARK>
+                                    <![CDATA[
+                                    76
+                                    ]]>
+                                    </FMARK>
+                                    <LandingDoorFront>
+                                    <![CDATA[
+                                    76
+                                    ]]>
+                                    </LandingDoorFront>
+                                </Row>
+                            </Rows>
+                        </infoTable>
+                    </Value>
+                    <Timestamp>2025-11-21T10:30:41.460Z</Timestamp>
+                    <Quality>GOOD</Quality>
+                </Data>
+                <TableColumn>
+                    <Value>
+                        <infoTable>
+                            <DataShape>
+                                <FieldDefinitions>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="name"
+                                     ordinal="0"></FieldDefinition>
+                                    <FieldDefinition
+                                     aspect.isPrimaryKey="false"
+                                     baseType="STRING"
+                                     description=""
+                                     name="value"
+                                     ordinal="0"></FieldDefinition>
+                                </FieldDefinitions>
+                            </DataShape>
+                            <Rows>
+                                <Row>
+                                    <name>
+                                    <![CDATA[
+                                    FMARK
+                                    ]]>
+                                    </name>
+                                    <value>
+                                    <![CDATA[
+                                    08895
+                                    ]]>
+                                    </value>
+                                </Row>
+                                <Row>
+                                    <name>
+                                    <![CDATA[
+                                    LandingDoorFront
+                                    ]]>
+                                    </name>
+                                    <value>
+                                    <![CDATA[
+                                    08867
+                                    ]]>
+                                    </value>
+                                </Row>
+                                <Row>
+                                    <name>
+                                    <![CDATA[
+                                    DBFLR
+                                    ]]>
+                                    </name>
+                                    <value>
+                                    <![CDATA[
+                                    08896
+                                    ]]>
+                                    </value>
+                                </Row>
+                            </Rows>
+                        </infoTable>
+                    </Value>
+                    <Timestamp>2025-11-18T15:30:36.374Z</Timestamp>
+                    <Quality>GOOD</Quality>
+                </TableColumn>
+            </ThingProperties>
+        </Thing>
+    </Things>
+</Entities>

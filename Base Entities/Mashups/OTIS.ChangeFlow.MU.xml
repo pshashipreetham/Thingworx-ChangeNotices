@@ -1,0 +1,3967 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Mashups>
+        <Mashup
+         aspect.isFlex="true"
+         aspect.isResponsive="true"
+         aspect.mashupType="mashup"
+         columns="0.0"
+         description=""
+         documentationContent=""
+         homeMashup=""
+         name="OTIS.ChangeFlow.MU"
+         projectName="PLM.Base"
+         rows="0.0"
+         tags="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="Mashup Mobile Settings"
+                 isHidden="true"
+                 isMultiRow="false"
+                 name="MobileSettings"
+                 ordinal="0">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="false"
+                             aspect.friendlyName="Disable Zoom"
+                             baseType="BOOLEAN"
+                             description="Disables zooming in and out within the mashup"
+                             name="disableZoom"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="true"
+                             aspect.friendlyName="Full Screen Mode"
+                             baseType="BOOLEAN"
+                             description="Open the mashup in full screen mode"
+                             name="fullScreenMode"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Height"
+                             baseType="STRING"
+                             description="The height of the mashup page"
+                             name="height"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="device-height"
+                             aspect.friendlyName="Height Type"
+                             baseType="STRING"
+                             description="Use the height of the device display, or a custom height (in px)"
+                             name="heightType"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="1.0"
+                             aspect.friendlyName="Initial Scale"
+                             baseType="NUMBER"
+                             description="The initial zoom scale when the mashup is loaded for the first time"
+                             name="initialScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Shortcut Icon Title"
+                             baseType="STRING"
+                             description="A title for the mashup shortcut on the iOS home screen"
+                             name="iosShortcutIconTitle"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="black-translucent"
+                             aspect.friendlyName="Status Bar Appearance"
+                             baseType="STRING"
+                             description="The style of the iOS status bar"
+                             name="iosStatusBarAppearance"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="10.0"
+                             aspect.friendlyName="Maximum Scale"
+                             baseType="NUMBER"
+                             description="The maximum scale that users can zoom out to"
+                             name="maximumScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="0.1"
+                             aspect.friendlyName="Minimum Scale"
+                             baseType="NUMBER"
+                             description="The minimum scale that users can zoom out to"
+                             name="minimumScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Width"
+                             baseType="STRING"
+                             description="The width of the mashup page"
+                             name="width"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="device-width"
+                             aspect.friendlyName="Width Type"
+                             baseType="STRING"
+                             description="Use the width of the device display, or a custom width (in px)"
+                             name="widthType"
+                             ordinal="0"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <disableZoom>false</disableZoom>
+                            <fullScreenMode>true</fullScreenMode>
+                            <height>
+                            <![CDATA[
+                            device-height
+                            ]]>
+                            </height>
+                            <heightType>
+                            <![CDATA[
+                            device-height
+                            ]]>
+                            </heightType>
+                            <initialScale>1.0</initialScale>
+                            <iosShortcutIconTitle></iosShortcutIconTitle>
+                            <iosStatusBarAppearance>
+                            <![CDATA[
+                            black-translucent
+                            ]]>
+                            </iosStatusBarAppearance>
+                            <maximumScale>10.0</maximumScale>
+                            <minimumScale>0.1</minimumScale>
+                            <width>
+                            <![CDATA[
+                            device-width
+                            ]]>
+                            </width>
+                            <widthType>
+                            <![CDATA[
+                            device-width
+                            ]]>
+                            </widthType>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+            </ConfigurationTables>
+            <ParameterDefinitions></ParameterDefinitions>
+            <Things></Things>
+            <ThingShapes></ThingShapes>
+            <ThingTemplates></ThingTemplates>
+            <mashupContent>
+            <![CDATA[
+            {
+              "CustomMashupCss" : "",
+              "Data" : {
+                "Session" : {
+                  "DataName" : "Session",
+                  "EntityName" : "",
+                  "EntityType" : "Session",
+                  "Id" : "session",
+                  "Services" : [ {
+                    "APIMethod" : "post",
+                    "Characteristic" : "Services",
+                    "Id" : "SessionInterface",
+                    "Name" : "GetGlobalSessionValues",
+                    "Parameters" : { },
+                    "RefreshInterval" : 0,
+                    "Target" : "GetGlobalSessionValues"
+                  } ]
+                },
+                "UserExtensions" : {
+                  "DataName" : "UserExtensions",
+                  "EntityName" : "",
+                  "EntityType" : "UserExtensions",
+                  "Id" : "UserExtensions",
+                  "Services" : [ {
+                    "APIMethod" : "post",
+                    "Characteristic" : "Services",
+                    "Id" : "UserExtensionInterface",
+                    "Name" : "GetCurrentUserExtensionProperties",
+                    "Parameters" : { },
+                    "RefreshInterval" : 0,
+                    "Target" : "GetCurrentUserExtensionProperties"
+                  } ]
+                }
+              },
+              "DataBindings" : [ ],
+              "DesignTimePermissions" : { },
+              "Events" : [ ],
+              "Reminders" : [ ],
+              "RunTimePermissions" : { },
+              "UI" : {
+                "Properties" : {
+                  "AddToDashboardButton" : "SimplePlus",
+                  "AddToDashboardButtonStyle" : "DefaultAddToDashboardButtonStyle",
+                  "Area" : "Mashup",
+                  "BGImage" : "",
+                  "BGImageRepeat" : "no-repeat",
+                  "BGImageSize" : "auto",
+                  "Columns" : 0,
+                  "ConfigureGadgetButton" : "SimpleGear",
+                  "ConfigureGadgetButtonStyle" : "DefaultConfigureGadgetButtonStyle",
+                  "DisableLegacyCustomClassStyles" : false,
+                  "DisplayName" : "Mashup",
+                  "EnableParameterEditing" : false,
+                  "Height" : 618,
+                  "Id" : "mashup-root",
+                  "IgnoreWarningsInViewMashup" : false,
+                  "IsPrintLayout" : false,
+                  "Left" : 0,
+                  "LegacyFocus" : false,
+                  "Margin" : "5",
+                  "MashupToEditGadget" : "DefaultMashupToEditGadget",
+                  "Master" : "OTIS.Header.MM",
+                  "MinHeight" : 0,
+                  "MinWidth" : 0,
+                  "ResponsiveLayout" : true,
+                  "Rows" : 0,
+                  "ShowDataLoading" : true,
+                  "Style" : "DefaultMashupStyle",
+                  "StyleProperties" : {
+                    "data" : {
+                      "flexcontainer-10" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-11" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-12" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-2" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#f2f5f7",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-44" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-5" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-6" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-color" : "rgba(219,220,219,1)",
+                              "border-radius" : "10px",
+                              "border-style" : "solid",
+                              "border-width" : "1px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-7" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "rgba(192,192,192,1)",
+                              "border-radius" : "10px",
+                              "border-style" : "solid",
+                              "border-width" : "1px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-8" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-9" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "inherit",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "ptcsbutton-13" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(221,237,248,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "background" : "rgba(215,238,254,1)",
+                              "border-color" : "inherit",
+                              "border-width" : "0px",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "pressed" : {
+                              "background" : "rgba(216,238,253,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-14" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "20px",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "border-radius" : "20px"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "600"
+                            },
+                            "hover" : {
+                              "font-family" : "\"Open Sans\",Arial,sans-serif",
+                              "font-size" : "16px",
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-23" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(221,237,248,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "background" : "rgba(215,238,254,1)",
+                              "border-color" : "inherit",
+                              "border-width" : "0px",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "pressed" : {
+                              "background" : "rgba(216,238,253,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-24" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "20px",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "border-radius" : "20px"
+                            },
+                            "pressed" : {
+                              "border-radius" : "20px"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "600"
+                            },
+                            "hover" : {
+                              "border-radius" : "20px",
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-30" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(221,237,248,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "background" : "rgba(215,238,254,1)",
+                              "border-color" : "inherit",
+                              "border-width" : "0px",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "pressed" : {
+                              "background" : "rgba(216,238,253,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-31" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "20px",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "border-radius" : "20px"
+                            },
+                            "pressed" : {
+                              "border-radius" : "20px"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "600"
+                            },
+                            "pressed" : {
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-37" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(221,237,248,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "background" : "rgba(215,238,254,1)",
+                              "border-color" : "inherit",
+                              "border-width" : "0px",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "pressed" : {
+                              "background" : "rgba(216,238,253,1)",
+                              "border-color" : "inherit",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-38" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "20px",
+                              "border-style" : "none",
+                              "color" : "rgba(0,0,0,1)"
+                            },
+                            "hover" : {
+                              "border-radius" : "20px"
+                            },
+                            "pressed" : {
+                              "border-radius" : "20px"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "600"
+                            },
+                            "pressed" : {
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsicon-16" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(255,255,255,1)",
+                              "color" : "rgba(191,48,48,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-icon"
+                      },
+                      "ptcsicon-26" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-icon"
+                      },
+                      "ptcsicon-33" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-icon"
+                      },
+                      "ptcsicon-40" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-icon"
+                      },
+                      "ptcslabel-17" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-18" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-20" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "font-size" : "20px",
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-22" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-27" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-28" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-3" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-size" : "28px"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-34" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-35" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-4" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-size" : "18px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-41" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(0,0,0,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-42" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(191,48,48,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-46" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(27,60,132,1)",
+                              "font-weight" : "500"
+                            }
+                          },
+                          "show-button" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-47" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(27,60,132,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-48" : {
+                        "parts" : {
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(27,60,132,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-49" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(27,60,132,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-50" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "color" : "rgba(27,60,132,1)",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-52" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-58" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "12px",
+                              "border-width" : "1px",
+                              "font-weight" : "500",
+                              "padding-bottom" : "2px",
+                              "padding-left" : "2px",
+                              "padding-top" : "2px"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-60" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "12px",
+                              "border-width" : "1px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-64" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-65" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-66" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-67" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-68" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-70" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-71" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-72" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-73" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-74" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-76" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(191,48,48,1)",
+                              "border-radius" : "12px",
+                              "color" : "rgba(0,0,0,1)",
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-77" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-78" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-79" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-80" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-81" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "12px",
+                              "border-width" : "1px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-82" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "12px",
+                              "border-width" : "1px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-83" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "border-radius" : "12px",
+                              "border-width" : "1px",
+                              "font-weight" : "500"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-89" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(55,198,205,1)",
+                              "border-radius" : "12px",
+                              "color" : "rgba(255,255,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-90" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(63,193,207,1)",
+                              "border-radius" : "12px",
+                              "color" : "rgba(255,255,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-91" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(27,60,132,1)",
+                              "border-radius" : "12px",
+                              "color" : "rgba(255,255,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-92" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(27,60,132,1)",
+                              "border-radius" : "12px",
+                              "color" : "rgba(255,255,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      },
+                      "ptcslabel-94" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(196,54,49,1)",
+                              "border-radius" : "8px",
+                              "color" : "rgba(0,0,0,1)"
+                            }
+                          },
+                          "label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      }
+                    },
+                    "meta" : {
+                      "type" : "WidgetStyler",
+                      "version" : "1.0"
+                    }
+                  },
+                  "StyleTheme" : "PTC Convergence Theme",
+                  "Title" : "",
+                  "TitleBar" : false,
+                  "TitleBarStyle" : "DefaultTitleBarStyle",
+                  "TitleBarText" : "Gadget Title Here",
+                  "Top" : 0,
+                  "Type" : "mashup",
+                  "UseMasterTheme" : false,
+                  "UseTheme" : false,
+                  "UseThemeForHybrids" : false,
+                  "Visible" : true,
+                  "Width" : 1024,
+                  "Z-index" : 10,
+                  "__TypeDisplayName" : "Mashup",
+                  "_baseVersion" : "10.0.0-b44",
+                  "id_index" : 95,
+                  "secureExpressionsOnly" : true,
+                  "supportsAutoResize" : true
+                },
+                "Widgets" : [ {
+                  "Properties" : {
+                    "Area" : "UI",
+                    "CollapseTabIcon" : "",
+                    "DisableLegacyCustomClassStyles" : false,
+                    "DisplayName" : "container-2",
+                    "EnableContainerUnload" : false,
+                    "EnableExpandCollapse" : false,
+                    "ExpandCollapseTabLocation" : "inside",
+                    "ExpandTabIcon" : "",
+                    "Expanded" : true,
+                    "Id" : "flexcontainer-2",
+                    "LastContainer" : true,
+                    "LazyLoading" : false,
+                    "Left" : 0,
+                    "Margin" : "",
+                    "Overlay" : false,
+                    "OverrideChildrenAbsolute" : false,
+                    "ResponsiveLayout" : true,
+                    "ShowDataLoading" : true,
+                    "ShowExpandCollapseTab" : false,
+                    "ShowVerticalScrollbar" : false,
+                    "SourceURL" : "",
+                    "Style" : "DefaultContainerStyle",
+                    "StyleProperties" : { },
+                    "Top" : 0,
+                    "Type" : "flexcontainer",
+                    "UseTheme" : true,
+                    "Visible" : true,
+                    "Z-index" : 10,
+                    "__TypeDisplayName" : "Responsive Container",
+                    "_baseVersion" : "10.0.0-b44",
+                    "align-content" : "flex-start",
+                    "align-items" : "flex-start",
+                    "flex-basis" : "auto",
+                    "flex-direction" : "row",
+                    "flex-grow" : 1,
+                    "flex-max-height" : "",
+                    "flex-max-width" : "",
+                    "flex-min-height" : "",
+                    "flex-min-width" : "",
+                    "flex-shrink" : 1,
+                    "flex-size" : "default",
+                    "flex-wrap" : "nowrap",
+                    "iconClass" : "widgets-flexcontainer",
+                    "justify-content" : "flex-start",
+                    "positioning" : "responsive",
+                    "userCannotRemove" : true
+                  },
+                  "Widgets" : [ {
+                    "Properties" : {
+                      "Area" : "UI",
+                      "CollapseTabIcon" : "",
+                      "DisableLegacyCustomClassStyles" : false,
+                      "DisplayName" : "container-11",
+                      "EnableContainerUnload" : false,
+                      "EnableExpandCollapse" : false,
+                      "ExpandCollapseTabLocation" : "inside",
+                      "ExpandTabIcon" : "",
+                      "Expanded" : true,
+                      "Id" : "flexcontainer-11",
+                      "LastContainer" : true,
+                      "LazyLoading" : false,
+                      "Left" : 0,
+                      "Margin" : "",
+                      "Overlay" : false,
+                      "OverrideChildrenAbsolute" : false,
+                      "ResponsiveLayout" : true,
+                      "ShowDataLoading" : true,
+                      "ShowExpandCollapseTab" : false,
+                      "ShowVerticalScrollbar" : true,
+                      "SourceURL" : "",
+                      "Style" : "DefaultContainerStyle",
+                      "StyleProperties" : { },
+                      "Top" : 0,
+                      "Type" : "flexcontainer",
+                      "UseTheme" : true,
+                      "Visible" : true,
+                      "Z-index" : 10,
+                      "__TypeDisplayName" : "Responsive Container",
+                      "_baseVersion" : "10.0.0-b44",
+                      "align-content" : "flex-start",
+                      "align-items" : "flex-start",
+                      "flex-basis" : "auto",
+                      "flex-direction" : "row",
+                      "flex-grow" : 1,
+                      "flex-max-height" : "",
+                      "flex-max-width" : "",
+                      "flex-min-height" : "",
+                      "flex-min-width" : "",
+                      "flex-shrink" : 1,
+                      "flex-size" : "default",
+                      "flex-wrap" : "nowrap",
+                      "iconClass" : "widgets-flexcontainer",
+                      "isLocked" : true,
+                      "justify-content" : "flex-start",
+                      "positioning" : "responsive",
+                      "userCannotRemove" : false
+                    },
+                    "Widgets" : [ {
+                      "Properties" : {
+                        "Area" : "UI",
+                        "CollapseTabIcon" : "",
+                        "DisableLegacyCustomClassStyles" : false,
+                        "DisplayName" : "container-10",
+                        "EnableContainerUnload" : false,
+                        "EnableExpandCollapse" : false,
+                        "ExpandCollapseTabLocation" : "inside",
+                        "ExpandTabIcon" : "",
+                        "Expanded" : true,
+                        "HorizontalScrolling" : "no-scroll",
+                        "Id" : "flexcontainer-10",
+                        "LastContainer" : false,
+                        "LazyLoading" : false,
+                        "Margin" : "",
+                        "Overlay" : false,
+                        "OverrideChildrenAbsolute" : false,
+                        "ResponsiveLayout" : true,
+                        "Scrolling" : "no-scroll",
+                        "ShowDataLoading" : true,
+                        "ShowExpandCollapseTab" : false,
+                        "ShowVerticalScrollbar" : false,
+                        "SourceURL" : "",
+                        "Style" : "DefaultContainerStyle",
+                        "StyleProperties" : { },
+                        "Type" : "flexcontainer",
+                        "UseTheme" : true,
+                        "Visible" : true,
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Responsive Container",
+                        "align-content" : "flex-start",
+                        "align-items" : "flex-start",
+                        "flex-basis" : "auto",
+                        "flex-direction" : "row",
+                        "flex-grow" : 1,
+                        "flex-max-height" : "",
+                        "flex-max-width" : "16px",
+                        "flex-min-height" : "",
+                        "flex-min-width" : "16px",
+                        "flex-shrink" : 0,
+                        "flex-size" : "fixed",
+                        "flex-wrap" : "nowrap",
+                        "iconClass" : "widgets-flexcontainer-fixed",
+                        "isLocked" : false,
+                        "justify-content" : "flex-start",
+                        "positioning" : "responsive",
+                        "userCannotRemove" : false
+                      },
+                      "Widgets" : [ ]
+                    }, {
+                      "Properties" : {
+                        "Area" : "UI",
+                        "CollapseTabIcon" : "",
+                        "DisableLegacyCustomClassStyles" : false,
+                        "DisplayName" : "container-9",
+                        "EnableContainerUnload" : false,
+                        "EnableExpandCollapse" : false,
+                        "ExpandCollapseTabLocation" : "inside",
+                        "ExpandTabIcon" : "",
+                        "Expanded" : true,
+                        "HorizontalScrolling" : "no-scroll",
+                        "Id" : "flexcontainer-9",
+                        "LastContainer" : true,
+                        "LazyLoading" : false,
+                        "Left" : 0,
+                        "Margin" : "",
+                        "Overlay" : false,
+                        "OverrideChildrenAbsolute" : false,
+                        "ResponsiveLayout" : true,
+                        "Scrolling" : "auto-scroll",
+                        "ShowDataLoading" : true,
+                        "ShowExpandCollapseTab" : false,
+                        "ShowVerticalScrollbar" : true,
+                        "SourceURL" : "",
+                        "Style" : "DefaultContainerStyle",
+                        "StyleProperties" : { },
+                        "Top" : 0,
+                        "Type" : "flexcontainer",
+                        "UseTheme" : true,
+                        "Visible" : true,
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Responsive Container",
+                        "_baseVersion" : "10.0.0-b44",
+                        "align-content" : "flex-start",
+                        "align-items" : "flex-start",
+                        "flex-basis" : "auto",
+                        "flex-direction" : "column",
+                        "flex-grow" : 1,
+                        "flex-max-height" : "",
+                        "flex-max-width" : "",
+                        "flex-min-height" : "",
+                        "flex-min-width" : "",
+                        "flex-shrink" : 1,
+                        "flex-size" : "default",
+                        "flex-wrap" : "nowrap",
+                        "iconClass" : "widgets-flexcontainer",
+                        "isLocked" : true,
+                        "justify-content" : "flex-start",
+                        "positioning" : "responsive",
+                        "userCannotRemove" : false
+                      },
+                      "Widgets" : [ {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "CollapseTabIcon" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisplayName" : "container-5",
+                          "EnableContainerUnload" : false,
+                          "EnableExpandCollapse" : false,
+                          "ExpandCollapseTabLocation" : "inside",
+                          "ExpandTabIcon" : "",
+                          "Expanded" : true,
+                          "HorizontalScrolling" : "no-scroll",
+                          "Id" : "flexcontainer-5",
+                          "LastContainer" : false,
+                          "LazyLoading" : false,
+                          "Margin" : "",
+                          "Overlay" : false,
+                          "OverrideChildrenAbsolute" : false,
+                          "ResponsiveLayout" : true,
+                          "Scrolling" : "no-scroll",
+                          "ShowDataLoading" : true,
+                          "ShowExpandCollapseTab" : false,
+                          "ShowVerticalScrollbar" : false,
+                          "SourceURL" : "",
+                          "Style" : "DefaultContainerStyle",
+                          "StyleProperties" : { },
+                          "Type" : "flexcontainer",
+                          "UseTheme" : true,
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Responsive Container",
+                          "_baseVersion" : "10.0.0-b44",
+                          "align-content" : "flex-start",
+                          "align-items" : "flex-start",
+                          "flex-basis" : "auto",
+                          "flex-direction" : "column",
+                          "flex-grow" : 1,
+                          "flex-max-height" : "96px",
+                          "flex-max-width" : "",
+                          "flex-min-height" : "96px",
+                          "flex-min-width" : "",
+                          "flex-shrink" : 0,
+                          "flex-size" : "fixed",
+                          "flex-wrap" : "nowrap",
+                          "iconClass" : "widgets-flexcontainer-fixed",
+                          "isLocked" : false,
+                          "justify-content" : "center",
+                          "positioning" : "responsive",
+                          "userCannotRemove" : false
+                        },
+                        "Widgets" : [ {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-3",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-3",
+                            "LabelText" : "Change Flow & Bottlenecks",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 101.609375,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 38,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-4",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-4",
+                            "LabelText" : "Track change progression and identify delays",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 86.609375,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 112,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        } ]
+                      }, {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "CollapseTabIcon" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisplayName" : "container-6",
+                          "EnableContainerUnload" : false,
+                          "EnableExpandCollapse" : false,
+                          "ExpandCollapseTabLocation" : "inside",
+                          "ExpandTabIcon" : "",
+                          "Expanded" : true,
+                          "HorizontalScrolling" : "no-scroll",
+                          "Id" : "flexcontainer-6",
+                          "LastContainer" : false,
+                          "LazyLoading" : false,
+                          "Margin" : "0 20 0 0",
+                          "Overlay" : false,
+                          "OverrideChildrenAbsolute" : false,
+                          "ResponsiveLayout" : false,
+                          "Scrolling" : "no-scroll",
+                          "ShowDataLoading" : true,
+                          "ShowExpandCollapseTab" : false,
+                          "ShowVerticalScrollbar" : false,
+                          "SourceURL" : "",
+                          "Style" : "DefaultContainerStyle",
+                          "StyleProperties" : { },
+                          "Type" : "flexcontainer",
+                          "UseTheme" : true,
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Responsive Container",
+                          "align-content" : "flex-start",
+                          "align-items" : "flex-start",
+                          "flex-basis" : "auto",
+                          "flex-direction" : "row",
+                          "flex-grow" : 1,
+                          "flex-max-height" : "339px",
+                          "flex-max-width" : "",
+                          "flex-min-height" : "339px",
+                          "flex-min-width" : "",
+                          "flex-shrink" : 0,
+                          "flex-size" : "fixed",
+                          "flex-wrap" : "nowrap",
+                          "iconClass" : "widgets-flexcontainer-fixed",
+                          "isLocked" : false,
+                          "justify-content" : "flex-start",
+                          "positioning" : "static",
+                          "userCannotRemove" : false
+                        },
+                        "Widgets" : [ {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-13",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-13",
+                            "Label" : "Problem Report (PR)",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 23,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 64,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 192,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-14",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-14",
+                            "Label" : "156",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 232,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 63,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 72,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-15",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-15",
+                            "LastContainer" : false,
+                            "Left" : 728.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "SourceURL" : "/Thingworx/MediaEntities/OTIS.Time.ME",
+                            "Top" : 61,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-16",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-16",
+                            "LastContainer" : false,
+                            "Left" : 856.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_error",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 61,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-17",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-17",
+                            "LabelText" : "Avg: 3.2d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 767.3181762695312,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 69,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-18",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-18",
+                            "LabelText" : "12 overdue",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 892.2727661132812,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 68,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Width" : 78,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-19",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-19",
+                            "LastContainer" : false,
+                            "Left" : 384.31817626953125,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_chevron_right",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 91,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-22",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-22",
+                            "LabelText" : "Change Process Funnel",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 19.590911865234375,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 19.897735595703125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-23",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-23",
+                            "Label" : "Change Request (CR)",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 23,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 130,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 192,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-24",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-24",
+                            "Label" : "89",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 232.00003051757812,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 129,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 72,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-25",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-25",
+                            "LastContainer" : false,
+                            "Left" : 727.000027015625,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "SourceURL" : "/Thingworx/MediaEntities/OTIS.Time.ME",
+                            "Top" : 123.62499649804687,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-26",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-26",
+                            "LastContainer" : false,
+                            "Left" : 856.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_error",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 124,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-27",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-27",
+                            "LabelText" : "Avg: 8.5d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 766.3181762695312,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 133,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-28",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-28",
+                            "LabelText" : "18 overdue",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 892.2727661132812,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 132,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Width" : 78,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-29",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-29",
+                            "LastContainer" : false,
+                            "Left" : 383.31817626953125,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_chevron_right",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 157,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-30",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-30",
+                            "Label" : "Change Notice (CN)",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 23,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 195,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 192,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-31",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-31",
+                            "Label" : "43",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 232,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 195,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 72,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-32",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-32",
+                            "LastContainer" : false,
+                            "Left" : 728.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "SourceURL" : "/Thingworx/MediaEntities/OTIS.Time.ME",
+                            "Top" : 188,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-33",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-33",
+                            "LastContainer" : false,
+                            "Left" : 856.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_error",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 188,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-34",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-34",
+                            "LabelText" : "Avg: 5.1d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 767.3181762695312,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 196,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-35",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-35",
+                            "LabelText" : "7  overdue",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 892.2727661132812,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 197,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Width" : 78,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-36",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-36",
+                            "LastContainer" : false,
+                            "Left" : 383.31817626953125,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_chevron_right",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 222,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-37",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-37",
+                            "Label" : "Implementation",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 23,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 258,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 192,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "ButtonType" : "primary",
+                            "ContextID" : "",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-button-38",
+                            "FocusOnLoad" : false,
+                            "IconPosition" : "left",
+                            "Id" : "ptcsbutton-38",
+                            "Label" : "28",
+                            "LabelAlignment" : "center",
+                            "LastContainer" : false,
+                            "Left" : 232,
+                            "Margin" : "5",
+                            "MultiLine" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "standard",
+                            "TabSequence" : 0,
+                            "Top" : 257,
+                            "Type" : "ptcsbutton",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 72,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Button",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-39",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-39",
+                            "LastContainer" : false,
+                            "Left" : 727.3181762695312,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "SourceURL" : "/Thingworx/MediaEntities/OTIS.Time.ME",
+                            "Top" : 256,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-40",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-40",
+                            "LastContainer" : false,
+                            "Left" : 856,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_error",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 256,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-41",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-41",
+                            "LabelText" : "Avg: 12.3d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 767.3181762695312,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 264,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-42",
+                            "Height" : 24,
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-42",
+                            "LabelText" : "5 overdue",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 892.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 265,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Width" : 78,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "AlternateText" : "",
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "Disabled" : false,
+                            "DisplayName" : "ptcs-icon-43",
+                            "Height" : 34,
+                            "Id" : "ptcsicon-43",
+                            "LastContainer" : false,
+                            "Left" : 383.31817626953125,
+                            "Margin" : "5",
+                            "Placeholder" : true,
+                            "PreventCaching" : false,
+                            "ResponsiveLayout" : false,
+                            "SVGIcon" : "cds:icon_chevron_right",
+                            "ShowDataLoading" : true,
+                            "Size" : "small",
+                            "Top" : 285.0000305175781,
+                            "Type" : "ptcsicon",
+                            "UseTheme" : true,
+                            "Visible" : true,
+                            "Width" : 34,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Icon",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        } ]
+                      }, {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "CollapseTabIcon" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisplayName" : "container-8",
+                          "EnableContainerUnload" : false,
+                          "EnableExpandCollapse" : false,
+                          "ExpandCollapseTabLocation" : "inside",
+                          "ExpandTabIcon" : "",
+                          "Expanded" : true,
+                          "HorizontalScrolling" : "no-scroll",
+                          "Id" : "flexcontainer-8",
+                          "LastContainer" : false,
+                          "LazyLoading" : false,
+                          "Margin" : "",
+                          "Overlay" : false,
+                          "OverrideChildrenAbsolute" : false,
+                          "ResponsiveLayout" : false,
+                          "Scrolling" : "no-scroll",
+                          "ShowDataLoading" : true,
+                          "ShowExpandCollapseTab" : false,
+                          "ShowVerticalScrollbar" : false,
+                          "SourceURL" : "",
+                          "Style" : "DefaultContainerStyle",
+                          "StyleProperties" : { },
+                          "Type" : "flexcontainer",
+                          "UseTheme" : true,
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Responsive Container",
+                          "align-content" : "flex-start",
+                          "align-items" : "flex-start",
+                          "flex-basis" : "auto",
+                          "flex-direction" : "row",
+                          "flex-grow" : 1,
+                          "flex-max-height" : "23px",
+                          "flex-max-width" : "",
+                          "flex-min-height" : "23px",
+                          "flex-min-width" : "",
+                          "flex-shrink" : 0,
+                          "flex-size" : "fixed",
+                          "flex-wrap" : "nowrap",
+                          "iconClass" : "widgets-flexcontainer-fixed",
+                          "isLocked" : false,
+                          "justify-content" : "flex-start",
+                          "positioning" : "static",
+                          "userCannotRemove" : false
+                        },
+                        "Widgets" : [ ]
+                      }, {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "CollapseTabIcon" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisplayName" : "container-7",
+                          "EnableContainerUnload" : false,
+                          "EnableExpandCollapse" : false,
+                          "ExpandCollapseTabLocation" : "inside",
+                          "ExpandTabIcon" : "",
+                          "Expanded" : true,
+                          "HorizontalScrolling" : "no-scroll",
+                          "Id" : "flexcontainer-7",
+                          "LastContainer" : false,
+                          "LazyLoading" : false,
+                          "Margin" : "0 20 0 0",
+                          "Overlay" : false,
+                          "OverrideChildrenAbsolute" : false,
+                          "ResponsiveLayout" : false,
+                          "Scrolling" : "no-scroll",
+                          "ShowDataLoading" : true,
+                          "ShowExpandCollapseTab" : false,
+                          "ShowVerticalScrollbar" : false,
+                          "SourceURL" : "",
+                          "Style" : "DefaultContainerStyle",
+                          "StyleProperties" : { },
+                          "Type" : "flexcontainer",
+                          "UseTheme" : true,
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Responsive Container",
+                          "align-content" : "flex-start",
+                          "align-items" : "flex-start",
+                          "flex-basis" : "auto",
+                          "flex-direction" : "row",
+                          "flex-grow" : 1,
+                          "flex-max-height" : "383px",
+                          "flex-max-width" : "",
+                          "flex-min-height" : "383px",
+                          "flex-min-width" : "",
+                          "flex-shrink" : 0,
+                          "flex-size" : "fixed",
+                          "flex-wrap" : "nowrap",
+                          "iconClass" : "widgets-flexcontainer-fixed",
+                          "isLocked" : false,
+                          "justify-content" : "flex-start",
+                          "positioning" : "static",
+                          "userCannotRemove" : false
+                        },
+                        "Widgets" : [ {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-20",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-20",
+                            "LabelText" : "Top 10 Stuck Items",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 20.328125,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 19.5,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-45",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-45",
+                            "LabelText" : "ID",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 30,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 82.272705078125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-46",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-46",
+                            "LabelText" : "CR-2024-1847",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 30,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 127.272705078125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-47",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-47",
+                            "LabelText" : "CR-2024-1801",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 30,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 213.272705078125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-48",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-48",
+                            "LabelText" : "CR-2024-1823",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 30,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 170.272705078125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-49",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-49",
+                            "LabelText" : "CN-2024-0542",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 30,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 258.2625427246094,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-50",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-50",
+                            "LabelText" : "CR-2024-1789",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 29,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 304.272705078125,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-51",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-51",
+                            "LabelText" : "Title",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 235,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 80.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-52",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-52",
+                            "LabelText" : "Motor Assembly Revision",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 235,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 125.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-53",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-53",
+                            "LabelText" : "Supplier Component Switch",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 235,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 212.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-54",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-54",
+                            "LabelText" : "\tPCB Layout Change",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 235,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 169.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-55",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-55",
+                            "LabelText" : "Cable Routing Update",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 235.00003051757812,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 257.2500305175781,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-56",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-56",
+                            "LabelText" : "Firmware Version Update",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 234,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 304.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-57",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-57",
+                            "LabelText" : "Stage",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 78.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-58",
+                            "Height" : 23,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-58",
+                            "LabelText" : "CR Review",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 120,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 98,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-59",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-59",
+                            "LabelText" : "",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 209.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-60",
+                            "Height" : 23,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-60",
+                            "LabelText" : "Engineering Review",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 164,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 155,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-61",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-61",
+                            "LabelText" : "",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 252.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-62",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-62",
+                            "LabelText" : "",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 476,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 295.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-63",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-63",
+                            "LabelText" : "Owner",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 700,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 78.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-64",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-64",
+                            "LabelText" : "J. Chen",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 700,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 123.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-65",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-65",
+                            "LabelText" : "R. Johnson",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 700,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 211.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-66",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-66",
+                            "LabelText" : "A. Smith",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 700,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 167.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-67",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-67",
+                            "LabelText" : "S. Williams",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 700,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 257.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-68",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-68",
+                            "LabelText" : "T. Brown",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 699,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 301.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-69",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-69",
+                            "LabelText" : "Next Approver",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 853.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 77.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-70",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-70",
+                            "LabelText" : "M. Rodriguez",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 853.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 122.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-71",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-71",
+                            "LabelText" : "L. Thompson",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 853.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 212.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-72",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-72",
+                            "LabelText" : "K. Patel",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 853.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 167.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-73",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-73",
+                            "LabelText" : "D. Martinez",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 853.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 256.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-74",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-74",
+                            "LabelText" : "P. Anderson",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 852.0000610351562,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 302.25,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-75",
+                            "HorizontalAlignment" : "left",
+                            "Id" : "ptcslabel-75",
+                            "LabelText" : "Age",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1014,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 78,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "flex-start",
+                            "Visible" : true,
+                            "Width" : 104,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-76",
+                            "Height" : 22,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-76",
+                            "LabelText" : "23d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1003.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 122,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 44,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-81",
+                            "Height" : 23,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-81",
+                            "LabelText" : "Engineering Review",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 477,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 209,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 153,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-82",
+                            "Height" : 23,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-82",
+                            "LabelText" : "Manufacturing Ready",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 478.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 254.00003051757812,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 165,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-83",
+                            "Height" : 23,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-83",
+                            "LabelText" : "Test Validation",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 481.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 300.0000305175781,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 125,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-84",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-84",
+                            "LastContainer" : false,
+                            "Left" : 16,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 93,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-85",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-85",
+                            "LastContainer" : false,
+                            "Left" : 15,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 271.0000305175781,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-86",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-86",
+                            "LastContainer" : false,
+                            "Left" : 16,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 225.00003051757812,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-87",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-87",
+                            "LastContainer" : false,
+                            "Left" : 13,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 182.00003051757812,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-88",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-88",
+                            "LastContainer" : false,
+                            "Left" : 16,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 138.00003051757812,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-89",
+                            "Height" : 22,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-89",
+                            "LabelText" : "23d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1005.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 253.00003051757812,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 44,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-90",
+                            "Height" : 22,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-90",
+                            "LabelText" : "14d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1006.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 300.0000305175781,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 44,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-91",
+                            "Height" : 22,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-91",
+                            "LabelText" : "17d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1005.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 209.00003051757812,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 44,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-92",
+                            "Height" : 22,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-92",
+                            "LabelText" : "19d",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 1004.0000305175781,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 166.00003051757812,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 44,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisplayName" : "ptcs-divider-93",
+                            "FillContainer" : true,
+                            "Height" : 34,
+                            "Id" : "ptcsdivider-93",
+                            "LastContainer" : false,
+                            "Left" : 15,
+                            "Margin" : "5",
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 319.0000305175781,
+                            "Type" : "ptcsdivider",
+                            "UseTheme" : true,
+                            "VerticalDivider" : false,
+                            "Visible" : true,
+                            "Width" : 1070,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Divider",
+                            "_baseVersion" : "10.0.0"
+                          },
+                          "Widgets" : [ ]
+                        }, {
+                          "Properties" : {
+                            "Area" : "UI",
+                            "DisableLegacyCustomClassStyles" : false,
+                            "DisclosureControl" : "show-more",
+                            "DisplayName" : "ptcs-label-94",
+                            "Height" : 27,
+                            "HorizontalAlignment" : "center",
+                            "Id" : "ptcslabel-94",
+                            "LabelText" : "5 Critical",
+                            "LabelType" : "label",
+                            "LastContainer" : false,
+                            "Left" : 982,
+                            "Margin" : "5",
+                            "MultiLine" : true,
+                            "PreserveWhiteSpace" : false,
+                            "ResponsiveLayout" : false,
+                            "ShowDataLoading" : true,
+                            "Top" : 21,
+                            "Type" : "ptcslabel",
+                            "UseTheme" : true,
+                            "VerticalAlignment" : "center",
+                            "Visible" : true,
+                            "Width" : 89,
+                            "Z-index" : 10,
+                            "__TypeDisplayName" : "Label",
+                            "_baseVersion" : "10.0.0",
+                            "overflowShowLessTxt" : "[[showLess]]",
+                            "overflowShowMoreTxt" : "[[showMore]]"
+                          },
+                          "Widgets" : [ ]
+                        } ]
+                      }, {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "CollapseTabIcon" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisplayName" : "container-44",
+                          "EnableContainerUnload" : false,
+                          "EnableExpandCollapse" : false,
+                          "ExpandCollapseTabLocation" : "inside",
+                          "ExpandTabIcon" : "",
+                          "Expanded" : true,
+                          "Id" : "flexcontainer-44",
+                          "LastContainer" : false,
+                          "LazyLoading" : false,
+                          "Margin" : "",
+                          "Overlay" : false,
+                          "OverrideChildrenAbsolute" : false,
+                          "ResponsiveLayout" : true,
+                          "ShowDataLoading" : true,
+                          "ShowExpandCollapseTab" : false,
+                          "ShowVerticalScrollbar" : false,
+                          "SourceURL" : "",
+                          "Style" : "DefaultContainerStyle",
+                          "StyleProperties" : { },
+                          "Type" : "flexcontainer",
+                          "UseTheme" : true,
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Responsive Container",
+                          "align-content" : "flex-start",
+                          "align-items" : "flex-start",
+                          "flex-basis" : "auto",
+                          "flex-direction" : "row",
+                          "flex-grow" : 1,
+                          "flex-max-height" : "18px",
+                          "flex-max-width" : "",
+                          "flex-min-height" : "18px",
+                          "flex-min-width" : "",
+                          "flex-shrink" : 1,
+                          "flex-size" : "fixed",
+                          "flex-wrap" : "nowrap",
+                          "iconClass" : "widgets-flexcontainer-fixed",
+                          "isLocked" : false,
+                          "justify-content" : "flex-start",
+                          "positioning" : "responsive",
+                          "userCannotRemove" : false
+                        },
+                        "Widgets" : [ ]
+                      } ]
+                    } ]
+                  }, {
+                    "Properties" : {
+                      "Area" : "UI",
+                      "CollapseTabIcon" : "",
+                      "DisableLegacyCustomClassStyles" : false,
+                      "DisplayName" : "container-12",
+                      "EnableContainerUnload" : false,
+                      "EnableExpandCollapse" : false,
+                      "ExpandCollapseTabLocation" : "inside",
+                      "ExpandTabIcon" : "",
+                      "Expanded" : true,
+                      "Id" : "flexcontainer-12",
+                      "LastContainer" : false,
+                      "LazyLoading" : false,
+                      "Margin" : "",
+                      "Overlay" : false,
+                      "OverrideChildrenAbsolute" : false,
+                      "ResponsiveLayout" : true,
+                      "ShowDataLoading" : true,
+                      "ShowExpandCollapseTab" : false,
+                      "ShowVerticalScrollbar" : false,
+                      "SourceURL" : "",
+                      "Style" : "DefaultContainerStyle",
+                      "StyleProperties" : { },
+                      "Type" : "flexcontainer",
+                      "UseTheme" : true,
+                      "Visible" : false,
+                      "Z-index" : 10,
+                      "__TypeDisplayName" : "Responsive Container",
+                      "align-content" : "flex-start",
+                      "align-items" : "flex-start",
+                      "flex-basis" : "auto",
+                      "flex-direction" : "row",
+                      "flex-grow" : 1,
+                      "flex-max-height" : "",
+                      "flex-max-width" : "15px",
+                      "flex-min-height" : "",
+                      "flex-min-width" : "15px",
+                      "flex-shrink" : 1,
+                      "flex-size" : "fixed",
+                      "flex-wrap" : "nowrap",
+                      "iconClass" : "widgets-flexcontainer-fixed",
+                      "isLocked" : false,
+                      "justify-content" : "flex-start",
+                      "positioning" : "responsive",
+                      "userCannotRemove" : false
+                    },
+                    "Widgets" : [ ]
+                  } ]
+                } ]
+              },
+              "mashupType" : "mashup"
+            }
+            ]]>
+            </mashupContent>
+            <preview></preview>
+        </Mashup>
+    </Mashups>
+</Entities>

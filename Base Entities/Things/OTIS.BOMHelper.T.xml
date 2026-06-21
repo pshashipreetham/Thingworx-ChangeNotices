@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Things>
+        <Thing
+         description=""
+         documentationContent=""
+         effectiveThingPackage="ConfiguredThing"
+         enabled="true"
+         homeMashup=""
+         identifier=""
+         inheritedValueStream=""
+         name="OTIS.BOMHelper.T"
+         projectName="PLM.Base"
+         published="false"
+         tags=""
+         thingTemplate="GenericThing"
+         valueStream="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+            <ThingShape>
+                <PropertyDefinitions></PropertyDefinitions>
+                <ServiceDefinitions>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getEBOM">
+                        <ResultType
+                         baseType="STRING"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                </ServiceDefinitions>
+                <EventDefinitions></EventDefinitions>
+                <ServiceMappings></ServiceMappings>
+                <ServiceImplementations>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getEBOM">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        //let url = "https://windchill-sbx-az.otis.com/Windchill/gwt/com.ptc.windchill.wncgwt.WncGWT/servlet/ops";
+                                        //
+                                        //let headers = {
+                                        //  "Cookie": "JSESSIONID=COOKIE_JSESSION; _shibsession_SHIBSESSION=SHIBSESSION_VALUE",
+                                        //  "Csrf_nonce": "CSRF_NONCE_VALUE",
+                                        //  "Content-Type": "application/json"    // or appropriate content-type for the call
+                                        //};
+                                        //
+                                        //let windchillData = Resources["ContentLoaderFunctions"].PostText({
+                                        //    headers: headers,
+                                        //    ignoreSSLErrors: true,
+                                        //    url: "https://windchill-sbx-az.otis.com/Windchill/gwt/com.ptc.windchill.wncgwt.WncGWT/servlet/ops",    
+                                        //    timeout: 300
+                                        //});
+                                        //
+                                        
+                                        let url = "https://windchill-sbx-az.otis.com/Windchill/gwt/com.ptc.windchill.wncgwt.WncGWT/servlet/ops";
+                                        
+                                        let headers = {
+                                          "Cookie": "JSESSIONID=COOKIE_JSESSION; _shibsession_SHIBSESSION=SHIBSESSION_VALUE",
+                                          "Csrf_nonce": "CSRF_NONCE_VALUE",
+                                          ignoreSSLErrors: true,
+                                          "Content-Type": "application/json" 
+                                        };
+                                        
+                                        
+                                        let result = Resources["ContentLoaderFunctions"].PostText({
+                                          headers: headers,
+                                          url: url,
+                                          timeout: 300,
+                                          body: JSON.stringify(payload)
+                                        });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                </ServiceImplementations>
+                <Subscriptions></Subscriptions>
+            </ThingShape>
+            <PropertyBindings></PropertyBindings>
+            <RemotePropertyBindings></RemotePropertyBindings>
+            <RemoteServiceBindings></RemoteServiceBindings>
+            <RemoteEventBindings></RemoteEventBindings>
+            <AlertConfigurations></AlertConfigurations>
+            <ImplementedShapes></ImplementedShapes>
+            <ThingProperties></ThingProperties>
+        </Thing>
+    </Things>
+</Entities>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Things>
+        <Thing
+         description=""
+         documentationContent=""
+         effectiveThingPackage="ConfiguredThing"
+         enabled="true"
+         homeMashup=""
+         identifier=""
+         inheritedValueStream=""
+         name="OTIS.Manufacturing.T"
+         projectName="PLM.Base"
+         published="false"
+         tags=""
+         thingTemplate="BOM.TT"
+         valueStream="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+            <ThingShape>
+                <PropertyDefinitions></PropertyDefinitions>
+                <ServiceDefinitions>
+                    <ServiceDefinition
+                     aspect.isAsync="false"
+                     category=""
+                     description=""
+                     isAllowOverride="false"
+                     isLocalOnly="false"
+                     isOpen="false"
+                     isPrivate="false"
+                     name="getData">
+                        <ResultType
+                         aspect.dataShape="OTIS.Manufacturing.DS"
+                         baseType="INFOTABLE"
+                         description=""
+                         name="result"
+                         ordinal="0"></ResultType>
+                        <ParameterDefinitions></ParameterDefinitions>
+                    </ServiceDefinition>
+                </ServiceDefinitions>
+                <EventDefinitions></EventDefinitions>
+                <ServiceMappings></ServiceMappings>
+                <ServiceImplementations>
+                    <ServiceImplementation
+                     description=""
+                     handlerName="Script"
+                     name="getData">
+                        <ConfigurationTables>
+                            <ConfigurationTable
+                             dataShapeName=""
+                             description=""
+                             isMultiRow="false"
+                             name="Script"
+                             ordinal="0">
+                                <DataShape>
+                                    <FieldDefinitions>
+                                        <FieldDefinition
+                                         baseType="STRING"
+                                         description="code"
+                                         name="code"
+                                         ordinal="0"></FieldDefinition>
+                                    </FieldDefinitions>
+                                </DataShape>
+                                <Rows>
+                                    <Row>
+                                        <code>
+                                        <![CDATA[
+                                        // Create InfoTable based on your DataShape
+                                        let result = Resources["InfoTableFunctions"].CreateInfoTableFromDataShape({
+                                            infoTableName: "ServiceBOM",
+                                            dataShapeName: "OTIS.Manufacturing.DS"
+                                        });
+                                         
+                                        
+                                        
+                                        //result.AddRow({id: 1,parentId: 0,hasChildren: true,identity: "GEN2 MRL, Gen2 MRL, OTIS, A.B.2 (Manufacturing, Costing)", state: "In Work", quantity: "-", unit: "-" });
+                                        //result.AddRow({id: 2,parentId: 1,hasChildren: true, identity: "SS07D, Carframe, OTIS, A.5 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({id: 3,parentId: 2,hasChildren: true, identity: "M0751AAB, CARFRAME, OTIS, A.7 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({id: 4,parentId: 3,hasChildren: false, identity: "TAA283AMK, ANGLE, OTIS, C.2 (Design)", state: "Obsolete", quantity: 1, unit: "each" });
+                                        //result.AddRow({id: 5,parentId: 3,hasChildren: false, identity: "TAA321HM, SPACER, OTIS, A.2 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 6,parentId: 3,hasChildren: false,identity: "WAA135AW, TIE ROD, OTIS, B.1 (Design)", state: "Candidate For Obsolescence", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 7,parentId: 3,hasChildren: true,identity: "WAA24011Q, PLATFORM, OTIS, B.4 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 8,parentId: 3,hasChildren: false,identity: "WAA283GL, ANGLE, OTIS, B.2 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 9,parentId: 3,hasChildren: false,identity: "WAA382BQ, UPRIGHT, OTIS, C.4 (Design)", state: "Released", quantity: 1, unit: "each" });////
+                                        //result.AddRow({id: 10,parentId: 4,hasChildren: false, identity: "M0751AAD, CARFRAME, OTIS, A.8 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({id: 11,parentId: 2,hasChildren: false, identity: "M0761AAC, PLATFORM ASSEMBLY, OTIS, A.14 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 12,parentId: 2,hasChildren: false,identity: "M0761AAD, PLATFORM ASSEMBLY, OTIS, A.8 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 13,parentId: 2,hasChildren: false,identity: "M0771AAG, Assembled upright, OTIS, A.8 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //result.AddRow({ id: 14,parentId: 2,hasChildren: true,identity: "M0771AAG, Assembled upright ,- OTIS, A.8 (Design)", state: "Released", quantity: 1, unit: "each" });
+                                        //
+                                        //
+                                        result.AddRow({id: 1,parentId: 0,hasChildren: true,identity: "GEN2 MRL, Gen2 MRL, OTIS, A.B.2 (Manufacturing, Costing)", state: "In Work", quantity: "-", unit: "-" });//0
+                                        result.AddRow({id: 2,parentId: 1,hasChildren: true, identity: "SS07D, Carframe, OTIS, A.A.4 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });//1
+                                        result.AddRow({id: 3,parentId: 2,hasChildren: true, identity: "M0751AAB, CARFRAME, OTIS, A.A.8 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });//2
+                                        result.AddRow({id: 4,parentId: 3,hasChildren: false, identity: "TAA283BLL107, ANGLE FORMED_INST, OTIS, B.A.1 (Manufacturing)", state: "Obsolete", quantity: 1, unit: "each" });
+                                        result.AddRow({id: 5,parentId: 3,hasChildren: false, identity: "TAA321HM, SPACER, OTIS, A.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({ id: 6,parentId: 3,hasChildren: true,identity: "WAA135AW, TIE ROD, OTIS, B.A.1 (Manufacturing)", state: "Candidate For Obsolescence", quantity: 1, unit: "each" });
+                                        result.AddRow({ id: 7,parentId: 3,hasChildren: false,identity: "WAA24011Q, PLATFORM, OTIS, B.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({ id: 8,parentId: 3,hasChildren: false,identity: "WAA283GL, ANGLE, OTIS, B.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });//3
+                                        result.AddRow({ id: 9,parentId: 3,hasChildren: false,identity: "WAA382BQ, UPRIGHT, OTIS, C.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({id: 10,parentId: 2,hasChildren: false, identity: "M0751AAD, CARFRAME, OTIS, A.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({id: 11,parentId: 2,hasChildren: false, identity: "M0761AAC, PLATFORM ASSEMBLY, OTIS, A.A.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({ id: 12,parentId: 2,hasChildren: false,identity: "M0761AAD, PLATFORM ASSEMBLY, OTIS, A.B.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        result.AddRow({ id: 13,parentId: 2,hasChildren: true,identity: "M0771AAG, ASSEMBLY upright, OTIS, A.B.1 (Manufacturing)", state: "Released", quantity: 1, unit: "each" });
+                                        ]]>
+                                        </code>
+                                    </Row>
+                                </Rows>
+                            </ConfigurationTable>
+                        </ConfigurationTables>
+                    </ServiceImplementation>
+                </ServiceImplementations>
+                <Subscriptions></Subscriptions>
+            </ThingShape>
+            <PropertyBindings></PropertyBindings>
+            <RemotePropertyBindings></RemotePropertyBindings>
+            <RemoteServiceBindings></RemoteServiceBindings>
+            <RemoteEventBindings></RemoteEventBindings>
+            <AlertConfigurations></AlertConfigurations>
+            <ImplementedShapes></ImplementedShapes>
+            <ThingProperties></ThingProperties>
+        </Thing>
+    </Things>
+</Entities>

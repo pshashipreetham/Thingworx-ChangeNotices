@@ -1,0 +1,1323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Mashups>
+        <Mashup
+         aspect.isFlex="true"
+         aspect.isResponsive="true"
+         aspect.mashupType="mashup"
+         columns="0.0"
+         description=""
+         documentationContent=""
+         homeMashup=""
+         name="OTIS.ParametricDataPopup.MU"
+         projectName="PLM.Base"
+         rows="0.0"
+         tags="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="Mashup Mobile Settings"
+                 isHidden="true"
+                 isMultiRow="false"
+                 name="MobileSettings"
+                 ordinal="0">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="false"
+                             aspect.friendlyName="Disable Zoom"
+                             baseType="BOOLEAN"
+                             description="Disables zooming in and out within the mashup"
+                             name="disableZoom"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="true"
+                             aspect.friendlyName="Full Screen Mode"
+                             baseType="BOOLEAN"
+                             description="Open the mashup in full screen mode"
+                             name="fullScreenMode"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Height"
+                             baseType="STRING"
+                             description="The height of the mashup page"
+                             name="height"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="device-height"
+                             aspect.friendlyName="Height Type"
+                             baseType="STRING"
+                             description="Use the height of the device display, or a custom height (in px)"
+                             name="heightType"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="1.0"
+                             aspect.friendlyName="Initial Scale"
+                             baseType="NUMBER"
+                             description="The initial zoom scale when the mashup is loaded for the first time"
+                             name="initialScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Shortcut Icon Title"
+                             baseType="STRING"
+                             description="A title for the mashup shortcut on the iOS home screen"
+                             name="iosShortcutIconTitle"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="black-translucent"
+                             aspect.friendlyName="Status Bar Appearance"
+                             baseType="STRING"
+                             description="The style of the iOS status bar"
+                             name="iosStatusBarAppearance"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="10.0"
+                             aspect.friendlyName="Maximum Scale"
+                             baseType="NUMBER"
+                             description="The maximum scale that users can zoom out to"
+                             name="maximumScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="0.1"
+                             aspect.friendlyName="Minimum Scale"
+                             baseType="NUMBER"
+                             description="The minimum scale that users can zoom out to"
+                             name="minimumScale"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Width"
+                             baseType="STRING"
+                             description="The width of the mashup page"
+                             name="width"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="device-width"
+                             aspect.friendlyName="Width Type"
+                             baseType="STRING"
+                             description="Use the width of the device display, or a custom width (in px)"
+                             name="widthType"
+                             ordinal="0"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <disableZoom>false</disableZoom>
+                            <fullScreenMode>true</fullScreenMode>
+                            <height>
+                            <![CDATA[
+                            device-height
+                            ]]>
+                            </height>
+                            <heightType>
+                            <![CDATA[
+                            device-height
+                            ]]>
+                            </heightType>
+                            <initialScale>1.0</initialScale>
+                            <iosShortcutIconTitle></iosShortcutIconTitle>
+                            <iosStatusBarAppearance>
+                            <![CDATA[
+                            black-translucent
+                            ]]>
+                            </iosStatusBarAppearance>
+                            <maximumScale>10.0</maximumScale>
+                            <minimumScale>0.1</minimumScale>
+                            <width>
+                            <![CDATA[
+                            device-width
+                            ]]>
+                            </width>
+                            <widthType>
+                            <![CDATA[
+                            device-width
+                            ]]>
+                            </widthType>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+            </ConfigurationTables>
+            <ParameterDefinitions>
+                <FieldDefinition
+                 aspect.bindingDirection="BOTH"
+                 aspect.isMandatory="false"
+                 baseType="BOOLEAN"
+                 description=""
+                 name="fullScreenFlag"
+                 ordinal="0"></FieldDefinition>
+            </ParameterDefinitions>
+            <Things></Things>
+            <ThingShapes></ThingShapes>
+            <ThingTemplates></ThingTemplates>
+            <mashupContent>
+            <![CDATA[
+            {
+              "CustomMashupCss" : "",
+              "Data" : {
+                "Session" : {
+                  "DataName" : "Session",
+                  "EntityName" : "",
+                  "EntityType" : "Session",
+                  "Id" : "session",
+                  "Services" : [ {
+                    "APIMethod" : "post",
+                    "Characteristic" : "Services",
+                    "Id" : "SessionInterface",
+                    "Name" : "GetGlobalSessionValues",
+                    "Parameters" : { },
+                    "RefreshInterval" : 0,
+                    "Target" : "GetGlobalSessionValues"
+                  } ]
+                },
+                "Things_OTIS.ParametricData.T" : {
+                  "DataName" : "Things_OTIS.ParametricData.T",
+                  "EntityName" : "OTIS.ParametricData.T",
+                  "EntityType" : "Things",
+                  "Id" : "22571020-9fdd-402a-834c-cb9b7a041fb7",
+                  "RefreshInterval" : 0,
+                  "Services" : [ {
+                    "APIMethod" : "post",
+                    "Characteristic" : "Services",
+                    "Id" : "53daa48c-7878-4c36-b93e-a0a32732aa16",
+                    "Name" : "addPopupData",
+                    "Parameters" : { },
+                    "RefreshInterval" : 0,
+                    "Target" : "addPopupData"
+                  } ]
+                },
+                "UserExtensions" : {
+                  "DataName" : "UserExtensions",
+                  "EntityName" : "",
+                  "EntityType" : "UserExtensions",
+                  "Id" : "UserExtensions",
+                  "Services" : [ {
+                    "APIMethod" : "post",
+                    "Characteristic" : "Services",
+                    "Id" : "UserExtensionInterface",
+                    "Name" : "GetCurrentUserExtensionProperties",
+                    "Parameters" : { },
+                    "RefreshInterval" : 0,
+                    "Target" : "GetCurrentUserExtensionProperties"
+                  } ]
+                }
+              },
+              "DataBindings" : [ {
+                "Id" : "67488c47-c1c7-47e0-8b90-825759c767d8",
+                "PropertyMaps" : [ {
+                  "SourceProperty" : "",
+                  "SourcePropertyBaseType" : "INFOTABLE",
+                  "SourcePropertyType" : "InfoTable",
+                  "TargetProperty" : "Data",
+                  "TargetPropertyBaseType" : "INFOTABLE",
+                  "TargetPropertyType" : "property"
+                } ],
+                "SourceArea" : "Data",
+                "SourceDetails" : "AllData",
+                "SourceId" : "addPopupData",
+                "SourceName" : "addPopupData",
+                "SourceSection" : "Things_OTIS.ParametricData.T",
+                "TargetArea" : "UI",
+                "TargetId" : "ptcsgrid-6",
+                "TargetSection" : ""
+              }, {
+                "Id" : "f63c3f48-4cdf-4631-b264-922436044cc4",
+                "PropertyMaps" : [ {
+                  "SourceProperty" : "fullScreenFlag",
+                  "SourcePropertyBaseType" : "BOOLEAN",
+                  "SourcePropertyType" : "property",
+                  "TargetProperty" : "Visible",
+                  "TargetPropertyBaseType" : "BOOLEAN",
+                  "TargetPropertyType" : "property"
+                } ],
+                "SourceArea" : "Mashup",
+                "SourceId" : "mashup-root",
+                "SourceSection" : "",
+                "TargetArea" : "UI",
+                "TargetId" : "ptcsbutton-13",
+                "TargetSection" : ""
+              } ],
+              "DesignTimePermissions" : { },
+              "Events" : [ {
+                "EventHandlerArea" : "Data",
+                "EventHandlerId" : "Things_OTIS.ParametricData.T",
+                "EventHandlerService" : "addPopupData",
+                "EventTriggerArea" : "Mashup",
+                "EventTriggerEvent" : "Loaded",
+                "EventTriggerId" : "mashup-root",
+                "EventTriggerSection" : "",
+                "Id" : "24d94609-c50e-45e4-b496-090a29d6b21f"
+              }, {
+                "EventHandlerArea" : "UI",
+                "EventHandlerId" : "navigationfunction-14",
+                "EventHandlerService" : "Navigate",
+                "EventTriggerArea" : "UI",
+                "EventTriggerEvent" : "Clicked",
+                "EventTriggerId" : "ptcsbutton-13",
+                "EventTriggerSection" : "",
+                "Id" : "e4ec4de1-b188-43f2-bf16-8a57e9710435"
+              }, {
+                "EventHandlerArea" : "Mashup",
+                "EventHandlerId" : "mashup-root",
+                "EventHandlerService" : "CloseIfPopup",
+                "EventTriggerArea" : "UI",
+                "EventTriggerEvent" : "Clicked",
+                "EventTriggerId" : "ptcsbutton-16",
+                "EventTriggerSection" : "",
+                "Id" : "9eafc038-0939-4001-9e22-f85601397dd4"
+              } ],
+              "Reminders" : [ ],
+              "RunTimePermissions" : { },
+              "UI" : {
+                "Properties" : {
+                  "AddToDashboardButton" : "SimplePlus",
+                  "AddToDashboardButtonStyle" : "DefaultAddToDashboardButtonStyle",
+                  "Area" : "Mashup",
+                  "BGImage" : "",
+                  "BGImageRepeat" : "no-repeat",
+                  "BGImageSize" : "auto",
+                  "Columns" : 0,
+                  "ConfigureGadgetButton" : "SimpleGear",
+                  "ConfigureGadgetButtonStyle" : "DefaultConfigureGadgetButtonStyle",
+                  "DisableLegacyCustomClassStyles" : false,
+                  "DisplayName" : "Mashup",
+                  "EnableParameterEditing" : false,
+                  "Height" : 618,
+                  "Id" : "mashup-root",
+                  "IgnoreWarningsInViewMashup" : false,
+                  "IsPrintLayout" : false,
+                  "Left" : 0,
+                  "LegacyFocus" : false,
+                  "Margin" : "5",
+                  "MashupToEditGadget" : "DefaultMashupToEditGadget",
+                  "MinHeight" : 0,
+                  "MinWidth" : 0,
+                  "ResponsiveLayout" : true,
+                  "Rows" : 0,
+                  "ShowDataLoading" : false,
+                  "Style" : "DefaultMashupStyle",
+                  "StyleProperties" : {
+                    "data" : {
+                      "flexcontainer-11" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-12" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-15" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-2" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-4" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-5" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "flexcontainer-8" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "#ffffff",
+                              "border-color" : "inherit",
+                              "border-radius" : "initial",
+                              "border-style" : "none",
+                              "border-width" : "0px",
+                              "padding-bottom" : "",
+                              "padding-left" : "",
+                              "padding-right" : "",
+                              "padding-top" : ""
+                            }
+                          }
+                        },
+                        "widget" : "flex-container"
+                      },
+                      "ptcsbutton-13" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(4,30,66,1)",
+                              "border-color" : "rgba(4,30,66,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsbutton-16" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "background" : "rgba(4,30,66,1)",
+                              "border-color" : "rgba(4,30,66,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-button"
+                      },
+                      "ptcsgrid-6" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "--ptcs-body-horz-divider-color" : "inherit",
+                              "--ptcs-header-horz-divider-color" : "inherit",
+                              "--ptcs-header-horz-divider-style" : "none",
+                              "--ptcs-header-horz-divider-width" : "0px",
+                              "--ptcs-header-vert-divider-color" : "inherit",
+                              "--ptcs-header-vert-divider-style" : "none",
+                              "--ptcs-header-vert-divider-width" : "0px"
+                            }
+                          },
+                          "core-grid" : {
+                            "$" : {
+                              "border-bottom-color" : "inherit",
+                              "border-bottom-style" : "none",
+                              "border-bottom-width" : "0px",
+                              "border-left-color" : "inherit",
+                              "border-right-color" : "inherit",
+                              "border-right-style" : "none",
+                              "border-top-color" : "inherit",
+                              "border-top-style" : "none",
+                              "border-top-width" : "0px"
+                            }
+                          },
+                          "header" : {
+                            "$" : {
+                              "background" : "rgba(4,30,66,1)",
+                              "min-height" : "30px"
+                            }
+                          },
+                          "header-label" : {
+                            "$" : {
+                              "color" : "rgba(255,255,255,1)",
+                              "font-size" : "16px",
+                              "font-weight" : "500"
+                            }
+                          },
+                          "row" : {
+                            "$" : {
+                              "background" : "rgba(250,254,255,1)"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-grid"
+                      },
+                      "ptcslabel-7" : {
+                        "parts" : {
+                          "$" : {
+                            "$" : {
+                              "font-size" : "20px",
+                              "font-weight" : "600"
+                            }
+                          }
+                        },
+                        "widget" : "ptcs-label"
+                      }
+                    },
+                    "meta" : {
+                      "type" : "WidgetStyler",
+                      "version" : "1.0"
+                    }
+                  },
+                  "StyleTheme" : "PTC Convergence Theme",
+                  "Title" : "",
+                  "TitleBar" : false,
+                  "TitleBarStyle" : "DefaultTitleBarStyle",
+                  "TitleBarText" : "Gadget Title Here",
+                  "Top" : 0,
+                  "Type" : "mashup",
+                  "UseMasterTheme" : false,
+                  "UseTheme" : false,
+                  "UseThemeForHybrids" : false,
+                  "Visible" : true,
+                  "Width" : 1024,
+                  "Z-index" : 10,
+                  "__TypeDisplayName" : "Mashup",
+                  "_baseVersion" : "9.6.0-b85",
+                  "_currentParameterDefs" : [ {
+                    "Aspects" : {
+                      "bindingDirection" : "BOTH",
+                      "isMandatory" : false
+                    },
+                    "BaseType" : "BOOLEAN",
+                    "Description" : "",
+                    "ParameterName" : "fullScreenFlag"
+                  } ],
+                  "fullScreenFlag" : true,
+                  "id_index" : 16,
+                  "secureExpressionsOnly" : true,
+                  "supportsAutoResize" : true
+                },
+                "Widgets" : [ {
+                  "Properties" : {
+                    "Area" : "UI",
+                    "CollapseTabIcon" : "",
+                    "DisableLegacyCustomClassStyles" : false,
+                    "DisplayName" : "container-2",
+                    "EnableContainerUnload" : false,
+                    "EnableExpandCollapse" : false,
+                    "ExpandCollapseTabLocation" : "inside",
+                    "ExpandTabIcon" : "",
+                    "Expanded" : true,
+                    "Id" : "flexcontainer-2",
+                    "LastContainer" : true,
+                    "LazyLoading" : false,
+                    "Left" : 0,
+                    "Margin" : "",
+                    "Overlay" : false,
+                    "OverrideChildrenAbsolute" : false,
+                    "ResponsiveLayout" : true,
+                    "Scrolling" : "auto-scroll",
+                    "ShowDataLoading" : true,
+                    "ShowExpandCollapseTab" : false,
+                    "ShowVerticalScrollbar" : false,
+                    "SourceURL" : "",
+                    "Style" : "DefaultContainerStyle",
+                    "StyleProperties" : { },
+                    "Top" : 0,
+                    "Type" : "flexcontainer",
+                    "UseTheme" : true,
+                    "Visible" : true,
+                    "Z-index" : 10,
+                    "__TypeDisplayName" : "Responsive Container",
+                    "_baseVersion" : "9.6.0-b85",
+                    "align-content" : "flex-start",
+                    "align-items" : "flex-start",
+                    "flex-basis" : "auto",
+                    "flex-direction" : "column",
+                    "flex-grow" : 1,
+                    "flex-max-height" : "",
+                    "flex-max-width" : "",
+                    "flex-min-height" : "",
+                    "flex-min-width" : "",
+                    "flex-shrink" : 1,
+                    "flex-size" : "default",
+                    "flex-wrap" : "nowrap",
+                    "iconClass" : "widgets-flexcontainer",
+                    "justify-content" : "flex-start",
+                    "positioning" : "responsive",
+                    "userCannotRemove" : true
+                  },
+                  "Widgets" : [ {
+                    "Properties" : {
+                      "Area" : "UI",
+                      "CollapseTabIcon" : "",
+                      "DisableLegacyCustomClassStyles" : false,
+                      "DisplayName" : "container-5",
+                      "EnableContainerUnload" : false,
+                      "EnableExpandCollapse" : false,
+                      "ExpandCollapseTabLocation" : "inside",
+                      "ExpandTabIcon" : "",
+                      "Expanded" : true,
+                      "Id" : "flexcontainer-5",
+                      "LastContainer" : false,
+                      "LazyLoading" : false,
+                      "Margin" : "",
+                      "Overlay" : false,
+                      "OverrideChildrenAbsolute" : false,
+                      "ResponsiveLayout" : true,
+                      "ShowDataLoading" : true,
+                      "ShowExpandCollapseTab" : false,
+                      "ShowVerticalScrollbar" : false,
+                      "SourceURL" : "",
+                      "Style" : "DefaultContainerStyle",
+                      "StyleProperties" : { },
+                      "Type" : "flexcontainer",
+                      "UseTheme" : true,
+                      "Visible" : true,
+                      "Z-index" : 10,
+                      "__TypeDisplayName" : "Responsive Container",
+                      "align-content" : "flex-start",
+                      "align-items" : "center",
+                      "flex-basis" : "auto",
+                      "flex-direction" : "row",
+                      "flex-grow" : 1,
+                      "flex-max-height" : "52px",
+                      "flex-max-width" : "",
+                      "flex-min-height" : "52px",
+                      "flex-min-width" : "",
+                      "flex-shrink" : 1,
+                      "flex-size" : "fixed",
+                      "flex-wrap" : "nowrap",
+                      "iconClass" : "widgets-flexcontainer-fixed",
+                      "isLocked" : false,
+                      "justify-content" : "flex-start",
+                      "positioning" : "responsive",
+                      "userCannotRemove" : false
+                    },
+                    "Widgets" : [ {
+                      "Properties" : {
+                        "Area" : "UI",
+                        "CollapseTabIcon" : "",
+                        "DisableLegacyCustomClassStyles" : false,
+                        "DisplayName" : "container-11",
+                        "EnableContainerUnload" : false,
+                        "EnableExpandCollapse" : false,
+                        "ExpandCollapseTabLocation" : "inside",
+                        "ExpandTabIcon" : "",
+                        "Expanded" : true,
+                        "Id" : "flexcontainer-11",
+                        "LastContainer" : true,
+                        "LazyLoading" : false,
+                        "Margin" : "",
+                        "Overlay" : false,
+                        "OverrideChildrenAbsolute" : false,
+                        "ResponsiveLayout" : true,
+                        "ShowDataLoading" : true,
+                        "ShowExpandCollapseTab" : false,
+                        "ShowVerticalScrollbar" : false,
+                        "SourceURL" : "",
+                        "Style" : "DefaultContainerStyle",
+                        "StyleProperties" : { },
+                        "Type" : "flexcontainer",
+                        "UseTheme" : true,
+                        "Visible" : true,
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Responsive Container",
+                        "align-content" : "flex-start",
+                        "align-items" : "center",
+                        "flex-basis" : "auto",
+                        "flex-direction" : "row",
+                        "flex-grow" : 1,
+                        "flex-max-height" : "",
+                        "flex-max-width" : "",
+                        "flex-min-height" : "",
+                        "flex-min-width" : "",
+                        "flex-shrink" : 1,
+                        "flex-size" : "default",
+                        "flex-wrap" : "nowrap",
+                        "iconClass" : "widgets-flexcontainer",
+                        "isLocked" : true,
+                        "justify-content" : "flex-start",
+                        "positioning" : "responsive",
+                        "userCannotRemove" : false
+                      },
+                      "Widgets" : [ {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "DisclosureControl" : "show-more",
+                          "DisplayName" : "ptcs-label-7",
+                          "HorizontalAlignment" : "left",
+                          "Id" : "ptcslabel-7",
+                          "LabelText" : "Select Parameters",
+                          "LabelType" : "label",
+                          "LastContainer" : false,
+                          "Left" : 137.19998168945312,
+                          "Margin" : "5",
+                          "MultiLine" : true,
+                          "PreserveWhiteSpace" : false,
+                          "ResponsiveLayout" : false,
+                          "ShowDataLoading" : true,
+                          "Top" : 34.59999084472656,
+                          "Type" : "ptcslabel",
+                          "UseTheme" : true,
+                          "VerticalAlignment" : "flex-start",
+                          "Visible" : true,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Label",
+                          "_baseVersion" : "9.6.0",
+                          "overflowShowLessTxt" : "[[showLess]]",
+                          "overflowShowMoreTxt" : "[[showMore]]"
+                        },
+                        "Widgets" : [ ]
+                      } ]
+                    }, {
+                      "Properties" : {
+                        "Area" : "UI",
+                        "CollapseTabIcon" : "",
+                        "DisableLegacyCustomClassStyles" : false,
+                        "DisplayName" : "container-12",
+                        "EnableContainerUnload" : false,
+                        "EnableExpandCollapse" : false,
+                        "ExpandCollapseTabLocation" : "inside",
+                        "ExpandTabIcon" : "",
+                        "Expanded" : true,
+                        "Id" : "flexcontainer-12",
+                        "LastContainer" : false,
+                        "LazyLoading" : false,
+                        "Margin" : "",
+                        "Overlay" : false,
+                        "OverrideChildrenAbsolute" : false,
+                        "ResponsiveLayout" : true,
+                        "ShowDataLoading" : true,
+                        "ShowExpandCollapseTab" : false,
+                        "ShowVerticalScrollbar" : false,
+                        "SourceURL" : "",
+                        "Style" : "DefaultContainerStyle",
+                        "StyleProperties" : { },
+                        "Type" : "flexcontainer",
+                        "UseTheme" : true,
+                        "Visible" : true,
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Responsive Container",
+                        "align-content" : "flex-start",
+                        "align-items" : "center",
+                        "flex-basis" : "auto",
+                        "flex-direction" : "row",
+                        "flex-grow" : 1,
+                        "flex-max-height" : "",
+                        "flex-max-width" : "65px",
+                        "flex-min-height" : "",
+                        "flex-min-width" : "65px",
+                        "flex-shrink" : 1,
+                        "flex-size" : "fixed",
+                        "flex-wrap" : "nowrap",
+                        "iconClass" : "widgets-flexcontainer-fixed",
+                        "isLocked" : false,
+                        "justify-content" : "center",
+                        "positioning" : "responsive",
+                        "userCannotRemove" : false
+                      },
+                      "Widgets" : [ {
+                        "Properties" : {
+                          "Area" : "UI",
+                          "ButtonType" : "primary",
+                          "ContextID" : "",
+                          "DisableLegacyCustomClassStyles" : false,
+                          "Disabled" : false,
+                          "DisplayName" : "ptcs-button-13",
+                          "FocusOnLoad" : false,
+                          "Icon" : "/Thingworx/MediaEntities/OTIS.ExpandIcon.M",
+                          "IconPosition" : "left",
+                          "Id" : "ptcsbutton-13",
+                          "Label" : "",
+                          "LabelAlignment" : "center",
+                          "LastContainer" : false,
+                          "Left" : 33.84814453125,
+                          "Margin" : "5",
+                          "MultiLine" : false,
+                          "ResponsiveLayout" : false,
+                          "ShowDataLoading" : true,
+                          "Size" : "standard",
+                          "TabSequence" : 0,
+                          "TooltipField" : "Click to open in Full Screen Mode",
+                          "Top" : 32.428558349609375,
+                          "Type" : "ptcsbutton",
+                          "UseTheme" : true,
+                          "Visible" : false,
+                          "Width" : 50,
+                          "Z-index" : 10,
+                          "__TypeDisplayName" : "Button",
+                          "_baseVersion" : "9.6.0"
+                        },
+                        "Widgets" : [ ]
+                      } ]
+                    } ]
+                  }, {
+                    "Properties" : {
+                      "Area" : "UI",
+                      "CollapseTabIcon" : "",
+                      "DisableLegacyCustomClassStyles" : false,
+                      "DisplayName" : "container-4",
+                      "EnableContainerUnload" : false,
+                      "EnableExpandCollapse" : false,
+                      "ExpandCollapseTabLocation" : "inside",
+                      "ExpandTabIcon" : "",
+                      "Expanded" : true,
+                      "Id" : "flexcontainer-4",
+                      "LastContainer" : true,
+                      "LazyLoading" : false,
+                      "Margin" : "",
+                      "Overlay" : false,
+                      "OverrideChildrenAbsolute" : false,
+                      "ResponsiveLayout" : true,
+                      "Scrolling" : "auto-scroll",
+                      "ShowDataLoading" : true,
+                      "ShowExpandCollapseTab" : false,
+                      "ShowVerticalScrollbar" : false,
+                      "SourceURL" : "",
+                      "Style" : "DefaultContainerStyle",
+                      "StyleProperties" : { },
+                      "Type" : "flexcontainer",
+                      "UseTheme" : true,
+                      "Visible" : true,
+                      "Z-index" : 10,
+                      "__TypeDisplayName" : "Responsive Container",
+                      "_baseVersion" : "9.6.0-b85",
+                      "align-content" : "flex-start",
+                      "align-items" : "flex-start",
+                      "flex-basis" : "auto",
+                      "flex-direction" : "row",
+                      "flex-grow" : 1,
+                      "flex-max-height" : "",
+                      "flex-max-width" : "",
+                      "flex-min-height" : "",
+                      "flex-min-width" : "",
+                      "flex-shrink" : 1,
+                      "flex-size" : "default",
+                      "flex-wrap" : "nowrap",
+                      "iconClass" : "widgets-flexcontainer",
+                      "isLocked" : true,
+                      "justify-content" : "flex-start",
+                      "positioning" : "responsive",
+                      "userCannotRemove" : false
+                    },
+                    "Widgets" : [ {
+                      "Properties" : {
+                        "AddButtonText" : "[[add]]",
+                        "AddRowButtonText" : "[[add]]",
+                        "AddRowFormTitle" : "[[AddRecord]]",
+                        "AllowDisabledNodes" : false,
+                        "AlwaysExpanded" : false,
+                        "ApplyButtonText" : "[[apply]]",
+                        "Area" : "UI",
+                        "AutoScroll" : false,
+                        "BindDataText" : "[[bindData]]",
+                        "CacheRuntimeChanges" : false,
+                        "CancelButtonText" : "[[cancel]]",
+                        "CancelEditButtonText" : "[[cancel]]",
+                        "CancelLabel" : "[[cancel]]",
+                        "ChildDataServiceEvent" : false,
+                        "ClearFilteredSelection" : false,
+                        "CollapseAllText" : "[[collapseAll]]",
+                        "ColumnFormat" : {
+                          "formatInfo" : [ {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "name",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "Name",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          }, {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "description",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "Description",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          }, {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "state",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "State",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          }, {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "parameterType",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "Parameter Type",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          }, {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "UOM",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "UOM",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          }, {
+                            "AllowEdit" : false,
+                            "Description" : "",
+                            "FieldName" : "allowedValues",
+                            "FormatOptions" : {
+                              "FormatString" : "full",
+                              "RoundingEnabled" : true,
+                              "formatInfo" : {
+                                "StateFormats" : [ ]
+                              },
+                              "formatText" : "[[HyperlinkName]]",
+                              "renderer" : "STRING",
+                              "roundingEnabled" : true,
+                              "showDependentField" : false
+                            },
+                            "Title" : "Allowed Values",
+                            "Width" : "auto",
+                            "cellEditor" : "textfield",
+                            "cellHorizontalAlignment" : "center",
+                            "columnMinimumWidth" : 75,
+                            "editable" : false,
+                            "excludeFromRowEdit" : false,
+                            "expressionValidator" : "validator2",
+                            "headerHorizontalAlignment" : "center",
+                            "hidden" : false,
+                            "inLayout" : true,
+                            "initialSort" : "none",
+                            "required" : false,
+                            "routeLinks" : false,
+                            "sortable" : false,
+                            "stripHtml" : false
+                          } ]
+                        },
+                        "ColumnsMenuOptions" : "none",
+                        "ColumnsMenuVisibleItems" : 6,
+                        "DateLabel" : "[[date]]",
+                        "DefaultSelectedRows" : "",
+                        "DeleteRowButtonText" : "[[delete]]",
+                        "DisableChildNodes" : false,
+                        "DisableLegacyCustomClassStyles" : false,
+                        "DisableLegacyValidation" : true,
+                        "DisplayButtonText" : "[[display]]",
+                        "DisplayName" : "ptcs-grid-6",
+                        "EditButton" : false,
+                        "EditButtonText" : "[[edit]]",
+                        "EditControlLabel" : "",
+                        "EditControlType" : "link",
+                        "EditControlVisibility" : "hover",
+                        "EditLevel" : "cell",
+                        "EnableSorting" : false,
+                        "ExpandAllText" : "[[expandAll]]",
+                        "ExpandCollapseAll" : false,
+                        "ExpandCollapseIcon" : "singlecaret",
+                        "ExpandLoadedRows" : false,
+                        "FillContainer" : true,
+                        "FilterHintText" : "[[filter]]",
+                        "FilterWidth" : 273,
+                        "FocusNavigationMode" : "row-first",
+                        "HasChildrenFieldName" : "hasChildren",
+                        "HeaderVerticalAlignment" : "center",
+                        "Height" : 368,
+                        "HideHeaderRow" : false,
+                        "HighlightDraftState" : false,
+                        "HighlightNewRows" : false,
+                        "HoursLabel" : "[[Hours]]",
+                        "IDFieldName" : "id",
+                        "IDPathSeparator" : ":;",
+                        "Id" : "ptcsgrid-6",
+                        "IncludeRowExpansionParents" : false,
+                        "IsEditable" : false,
+                        "Label" : "",
+                        "LabelAlignment" : "left",
+                        "LabelType" : "sub-header",
+                        "LastContainer" : false,
+                        "Left" : 241,
+                        "Margin" : "5",
+                        "MaxHeaderHeight" : 28,
+                        "MaxRowsMessage" : "[[Widgets.TreeGrid.MaxRowsMessage]]",
+                        "MaxRowsMessageTitle" : "[[Widgets.TreeGrid.MaxRowsMessageTitle]]",
+                        "MeridiemLabel" : "[[ampm]]",
+                        "MinRowHeight" : 30,
+                        "MinutesLabel" : "[[Minutes]]",
+                        "MonthLabel" : "[[Month]]",
+                        "NoDataToDisplayText" : "[[noDataToDisplay]]",
+                        "NoMatchesText" : "[[noMatches]]",
+                        "NoResultsText" : "[[noResults]]",
+                        "ParentIDFieldName" : "parentId",
+                        "PreserveRowExpansion" : false,
+                        "PreventRowWrapInNav" : false,
+                        "PrimaryColumnFixedSize" : false,
+                        "ReorderColumns" : false,
+                        "ResetButtonText" : "[[reset]]",
+                        "ResizeColumns" : false,
+                        "ResponsiveLayout" : true,
+                        "RowAddButton" : false,
+                        "RowDeleteButton" : false,
+                        "RowEditFormTitle" : "[[EditRecord]]",
+                        "RowFormat_StateParameters" : [ ],
+                        "RowSelection" : "none",
+                        "RowsVerticalAlignment" : "top",
+                        "SaveEditButtonText" : "[[save]]",
+                        "SecondsLabel" : "[[Seconds]]",
+                        "SelectFocusedItem" : false,
+                        "SelectLabel" : "[[select]]",
+                        "SelectParentOnly" : false,
+                        "SelectTextDropdown" : "[[ThemePreview.select]]",
+                        "SelectedItemText" : "[[rowSelected]]",
+                        "SelectedItemsText" : "[[rowsSelected]]",
+                        "SelectedRowsChangedCallback" : true,
+                        "ShowColumnFeature" : true,
+                        "ShowDataLoading" : true,
+                        "ShowFilter" : true,
+                        "ShowFooter" : false,
+                        "ShowHeaderRowInFooter" : false,
+                        "ShowResetButton" : false,
+                        "ShowRowNumbers" : false,
+                        "ShowValidationCriteria" : false,
+                        "ShowValidationFailure" : false,
+                        "ShowValidationSuccess" : false,
+                        "ShowValidatorFeature" : false,
+                        "SingleLineHeader" : true,
+                        "SingleLineRows" : false,
+                        "SortSelectionColumn" : false,
+                        "TabSequence" : 0,
+                        "ToolbarActionsPosition" : "after",
+                        "Top" : 90.80000305175781,
+                        "TriggerEventOnConfigChange" : true,
+                        "Type" : "ptcsgrid",
+                        "UpdateButtonText" : "[[update]]",
+                        "UseTheme" : true,
+                        "Visible" : true,
+                        "Width" : 949,
+                        "YearLabel" : "[[Year]]",
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Grid",
+                        "_baseVersion" : "9.6.0"
+                      },
+                      "Widgets" : [ ]
+                    } ]
+                  }, {
+                    "Properties" : {
+                      "Area" : "UI",
+                      "CollapseTabIcon" : "",
+                      "DisableLegacyCustomClassStyles" : false,
+                      "DisplayName" : "container-15",
+                      "EnableContainerUnload" : false,
+                      "EnableExpandCollapse" : false,
+                      "ExpandCollapseTabLocation" : "inside",
+                      "ExpandTabIcon" : "",
+                      "Expanded" : true,
+                      "Id" : "flexcontainer-15",
+                      "LastContainer" : false,
+                      "LazyLoading" : false,
+                      "Margin" : "",
+                      "Overlay" : false,
+                      "OverrideChildrenAbsolute" : false,
+                      "ResponsiveLayout" : true,
+                      "ShowDataLoading" : true,
+                      "ShowExpandCollapseTab" : false,
+                      "ShowVerticalScrollbar" : false,
+                      "SourceURL" : "",
+                      "Style" : "DefaultContainerStyle",
+                      "StyleProperties" : { },
+                      "Type" : "flexcontainer",
+                      "UseTheme" : true,
+                      "Visible" : true,
+                      "Z-index" : 10,
+                      "__TypeDisplayName" : "Responsive Container",
+                      "align-content" : "flex-start",
+                      "align-items" : "center",
+                      "flex-basis" : "auto",
+                      "flex-direction" : "row",
+                      "flex-grow" : 1,
+                      "flex-max-height" : "50px",
+                      "flex-max-width" : "",
+                      "flex-min-height" : "50px",
+                      "flex-min-width" : "",
+                      "flex-shrink" : 1,
+                      "flex-size" : "fixed",
+                      "flex-wrap" : "nowrap",
+                      "iconClass" : "widgets-flexcontainer-fixed",
+                      "isLocked" : false,
+                      "justify-content" : "center",
+                      "positioning" : "responsive",
+                      "userCannotRemove" : false
+                    },
+                    "Widgets" : [ {
+                      "Properties" : {
+                        "Area" : "UI",
+                        "ButtonType" : "primary",
+                        "ContextID" : "",
+                        "DisableLegacyCustomClassStyles" : false,
+                        "Disabled" : false,
+                        "DisplayName" : "ptcs-button-16",
+                        "FocusOnLoad" : false,
+                        "IconPosition" : "left",
+                        "Id" : "ptcsbutton-16",
+                        "Label" : "Cancel",
+                        "LabelAlignment" : "center",
+                        "LastContainer" : false,
+                        "Left" : 33.84814453125,
+                        "Margin" : "5",
+                        "MultiLine" : false,
+                        "ResponsiveLayout" : false,
+                        "ShowDataLoading" : true,
+                        "Size" : "standard",
+                        "TabSequence" : 0,
+                        "Top" : 32.428558349609375,
+                        "Type" : "ptcsbutton",
+                        "UseTheme" : true,
+                        "Visible" : false,
+                        "Width" : 90,
+                        "Z-index" : 10,
+                        "__TypeDisplayName" : "Button",
+                        "_baseVersion" : "9.6.0"
+                      },
+                      "Widgets" : [ ]
+                    } ]
+                  } ]
+                }, {
+                  "Properties" : {
+                    "Area" : "UI",
+                    "ClickOutsideToClose" : false,
+                    "CloseButton" : true,
+                    "DisplayName" : "FullScreen",
+                    "Id" : "navigationfunction-14",
+                    "IncludeLegacyHeightAdjustment" : false,
+                    "LastContainer" : false,
+                    "Left" : 0,
+                    "LegacyHeightAdjustmentEnabled" : false,
+                    "Margin" : "5",
+                    "MashupParameters" : [ {
+                      "BaseType" : "BOOLEAN",
+                      "Description" : "",
+                      "ParameterName" : "fullScreenFlag",
+                      "ParmDef" : {
+                        "aspects" : {
+                          "bindingDirection" : "BOTH",
+                          "isMandatory" : "false"
+                        },
+                        "baseType" : "BOOLEAN",
+                        "description" : "",
+                        "name" : "fullScreenFlag",
+                        "ordinal" : 0
+                      }
+                    } ],
+                    "MissingMashupMessage" : "",
+                    "PopupHeight" : 0,
+                    "PopupScrollbar" : "auto",
+                    "PopupTitle" : "",
+                    "PopupWidth" : 0,
+                    "RedirectTo" : "mashup",
+                    "ReloadOnReplace" : false,
+                    "ResponsiveLayout" : false,
+                    "ShowDataLoading" : true,
+                    "TargetMashup" : "OTIS.ParametricDataPopup.MU",
+                    "TargetWindowType" : "fullscreen",
+                    "Text" : "tw.navigationfunction-ide.properties.text.default-value",
+                    "Top" : 0,
+                    "Type" : "navigationfunction",
+                    "URL" : "",
+                    "URLTargetType" : "new",
+                    "Visible" : true,
+                    "Z-index" : 10,
+                    "__TypeDisplayName" : "navigationfunction",
+                    "_baseVersion" : "9.6.0",
+                    "_currentParameterDefs" : [ {
+                      "BaseType" : "BOOLEAN",
+                      "DefaultValue" : false,
+                      "Description" : "",
+                      "ParameterName" : "fullScreenFlag",
+                      "bindingDirection" : "Both",
+                      "bindingType" : "Property",
+                      "isBindingSource" : true,
+                      "isBindingTarget" : true,
+                      "shown" : true
+                    } ]
+                  },
+                  "Widgets" : [ ]
+                } ]
+              },
+              "mashupType" : "mashup"
+            }
+            ]]>
+            </mashupContent>
+            <preview></preview>
+        </Mashup>
+    </Mashups>
+</Entities>

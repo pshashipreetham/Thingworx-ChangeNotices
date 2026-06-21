@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <MediaEntities>
+        <MediaEntity
+         description=""
+         documentationContent=""
+         homeMashup=""
+         name="OTIS.score1.ME"
+         projectName="PLM.Base"
+         tags="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="Use Existing Flow Configuration"
+                 isMultiRow="false"
+                 name="UseExistingFlowConfiguration"
+                 ordinal="0">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.friendlyName="Connector Name"
+                             baseType="STRING"
+                             description="Connector Name"
+                             name="connectorName"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Ignore SSL Errors"
+                             baseType="BOOLEAN"
+                             description="Ignore SSL errors"
+                             name="ignoreSSLErrors"
+                             ordinal="1"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <connectorName></connectorName>
+                            <ignoreSSLErrors>false</ignoreSSLErrors>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="Content Source Connection information"
+                 isMultiRow="false"
+                 name="ContentSourceConnectionInformation"
+                 ordinal="1">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.defaultValue="none"
+                             aspect.friendlyName="AuthenticationType"
+                             aspect.selectOptions="none:none|basic:basic|SSO:SSO|SessionUser:SessionUser"
+                             baseType="STRING"
+                             description="Authentication type"
+                             name="authenticationType"
+                             ordinal="4"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="AuthorizationServerID"
+                             baseType="STRING"
+                             description="Authorization Server ID"
+                             name="authorizationServerId"
+                             ordinal="7"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Dynamic Content"
+                             baseType="BOOLEAN"
+                             description="Display dynamic content from external URL"
+                             name="dynamicContent"
+                             ordinal="0"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Headers To Forward on POSTs"
+                             baseType="STRING"
+                             description="Headers to forward on dynamic content using POST"
+                             name="HeadersToForward"
+                             ordinal="9"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="Ignore SSL Errors"
+                             baseType="BOOLEAN"
+                             description="Ignore SSL errors"
+                             name="ignoreSSLErrors"
+                             ordinal="2"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="DoNotCache-CacheControl-ResponseHeader"
+                             baseType="BOOLEAN"
+                             description="enable No-Cache Header to initiate a clean load dynamic content"
+                             name="noCacheHeaderCheckbox"
+                             ordinal="10"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="AuthPassword"
+                             baseType="PASSWORD"
+                             description="Password for basic authentication"
+                             name="password"
+                             ordinal="6"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="TestConnectionURL"
+                             baseType="STRING"
+                             description="The URL to test the connection"
+                             name="testUrl"
+                             ordinal="8"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.defaultValue="60.0"
+                             aspect.friendlyName="Timeout"
+                             baseType="NUMBER"
+                             description="Timeout"
+                             name="timeout"
+                             ordinal="3"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="URL"
+                             baseType="STRING"
+                             description="The URL to the content source"
+                             name="url"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="AuthUsername"
+                             baseType="STRING"
+                             description="Username for basic authentication"
+                             name="userId"
+                             ordinal="5"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <HeadersToForward></HeadersToForward>
+                            <authenticationType>
+                            <![CDATA[
+                            none
+                            ]]>
+                            </authenticationType>
+                            <authorizationServerId></authorizationServerId>
+                            <dynamicContent>false</dynamicContent>
+                            <ignoreSSLErrors>false</ignoreSSLErrors>
+                            <noCacheHeaderCheckbox>false</noCacheHeaderCheckbox>
+                            <password></password>
+                            <testUrl></testUrl>
+                            <timeout>60.0</timeout>
+                            <url></url>
+                            <userId></userId>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="List of authorization server scopes"
+                 isMultiRow="true"
+                 name="AuthorizationServerScopesSettings"
+                 ordinal="2">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             baseType="STRING"
+                             description="A single scope for the authorization server."
+                             name="scope"
+                             ordinal="0"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows></Rows>
+                </ConfigurationTable>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="SSL Connection Configuration"
+                 isMultiRow="false"
+                 name="SSLConnectionConfiguration"
+                 ordinal="3">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.friendlyName="SSLKeyStorePassword"
+                             baseType="PASSWORD"
+                             description="SSL Keystore Password"
+                             name="SSLKeyStorePassword"
+                             ordinal="2"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="SSLKeyStorePath"
+                             baseType="STRING"
+                             description="Absolute path to the client SSL keystore"
+                             name="SSLKeyStorePath"
+                             ordinal="1"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="SSLTrustStorePassword"
+                             baseType="PASSWORD"
+                             description="SSL Truststore Password"
+                             name="SSLTrustStorePassword"
+                             ordinal="4"></FieldDefinition>
+                            <FieldDefinition
+                             aspect.friendlyName="SSLTrustStorePath"
+                             baseType="STRING"
+                             description="Absolute path to the SSL client truststore"
+                             name="SSLTrustStorePath"
+                             ordinal="3"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <SSLKeyStorePassword></SSLKeyStorePassword>
+                            <SSLKeyStorePath></SSLKeyStorePath>
+                            <SSLTrustStorePassword></SSLTrustStorePassword>
+                            <SSLTrustStorePath></SSLTrustStorePath>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+                <ConfigurationTable
+                 dataShapeName=""
+                 description="Session User Configuration"
+                 isMultiRow="false"
+                 name="SessionUserConfigurationTable"
+                 ordinal="4">
+                    <DataShape>
+                        <FieldDefinitions>
+                            <FieldDefinition
+                             aspect.friendlyName="SessionUserQueryParameter"
+                             baseType="STRING"
+                             description="Session User Query Parameter"
+                             name="SessionUserQueryParameter"
+                             ordinal="1"></FieldDefinition>
+                        </FieldDefinitions>
+                    </DataShape>
+                    <Rows>
+                        <Row>
+                            <SessionUserQueryParameter></SessionUserQueryParameter>
+                        </Row>
+                    </Rows>
+                </ConfigurationTable>
+            </ConfigurationTables>
+            <content>
+            <![CDATA[
+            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
+            ]]>
+            </content>
+        </MediaEntity>
+    </MediaEntities>
+</Entities>

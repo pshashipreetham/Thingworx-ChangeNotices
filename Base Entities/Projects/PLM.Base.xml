@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Entities
+ majorVersion="9"
+ minorVersion="6"
+ universal="password">
+    <Projects>
+        <Project
+         artifactId=""
+         aspect.projectType="Component"
+         dependsOn="{&quot;extensions&quot;:&quot;ptc-thingview-extension:1.95.3,PTC-Navigate-View-PLM-App-extension:9.6.0,ptc-navigate-framework-extension:9.6.0,ptc-navigate-example:9.6.0,ptc-windchill-adapter-extension:9.6.0,Imaging_Extensions:3.0.0&quot;,&quot;projects&quot;:&quot;&quot;}"
+         description="This Project contains all the default entities of the project"
+         documentationContent=""
+         groupId=""
+         homeMashup=""
+         minPlatformVersion=""
+         name="PLM.Base"
+         packageVersion="1.0.0"
+         projectName="PLM.Base"
+         publishResult=""
+         state="DRAFT"
+         tags="">
+            <avatar></avatar>
+            <DesignTimePermissions>
+                <Create></Create>
+                <Read></Read>
+                <Update></Update>
+                <Delete></Delete>
+                <Metadata></Metadata>
+            </DesignTimePermissions>
+            <RunTimePermissions></RunTimePermissions>
+            <VisibilityPermissions>
+                <Visibility></Visibility>
+            </VisibilityPermissions>
+            <ConfigurationTableDefinitions></ConfigurationTableDefinitions>
+            <ConfigurationTables></ConfigurationTables>
+        </Project>
+    </Projects>
+</Entities>
